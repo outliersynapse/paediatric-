@@ -45,7 +45,7 @@ The prototype includes `noindex, nofollow` metadata. This is an indexing prefere
 - `src/app/globals.css`: palette, typography, layout, component styling, breakpoints and reduced-motion rules.
 - `public/assets/`: original downloaded assets, without logo alteration or generated portraits.
 
-Purple `#4A148C`, muted lilac surfaces, plum text, Georgia display headings and system sans body text form the reusable design system. The homepage uses alternating editorial compositions, simple course cards and restrained borders. Responsive layouts were checked at 1440, 1024, 768, 390 and 375px.
+Purple `#7952A3`, soft lavender surfaces, sage and butter accents, dark plum text, Georgia display headings and system sans body text form the reusable design system. The homepage uses alternating editorial compositions, simple course cards and restrained borders. Responsive layouts were checked at 1440, 1024, 768, 390 and 375px.
 
 ## Research and review
 

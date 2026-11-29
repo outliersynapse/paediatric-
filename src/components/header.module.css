@@ -25,13 +25,13 @@
 .nav, .row { display: flex; align-items: center; }
 .nav { gap: 6px; }
 .row { transition: background-color .2s ease; border-radius: 30px; padding: 0 4px; }
-.row:hover, .row:focus-within { background: #f7f3fa; }
+.row:hover, .row:focus-within { background: var(--sage-wash); }
 .row a { display: flex; align-items: center; padding: 0 7px; min-height: 44px; font-size: 15px; white-space: nowrap; }
 .row a[aria-current] { color: var(--purple); font-weight: 600; }
 .row button, .toggle { display: grid; place-items: center; color: var(--purple); min-height: 40px; width: 28px; border-radius: 20px; }
 .row button svg { transition: transform .2s; }
 .row button[aria-expanded=true] svg { transform: rotate(180deg); }
-.cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; padding: 0 20px; border-radius: 30px; background: linear-gradient(115deg,#431477,#672698,#814bb1); color: white; font-size: 14px; font-weight: 600; background-size: 145% 100%; transition: background-position .3s, box-shadow .3s; white-space: nowrap; }
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; padding: 0 20px; border-radius: 30px; background: var(--action-gradient); color: white; font-size: 14px; font-weight: 600; background-size: 145% 100%; transition: background-position .3s, box-shadow .3s; white-space: nowrap; }
 .cta:hover { background-position: right; box-shadow: 0 3px 10px #571d852a; }
 .cta svg { transition: transform .2s; }
 .cta:hover svg { transform: translateX(2px); }
@@ -42,7 +42,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: linear-gradient(115deg, #ffffffe3, #faf6ffcd);
+  background: linear-gradient(115deg, #ffffffe3, #f8f5fccd);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
@@ -80,7 +80,7 @@
 .panelTitle { display: flex; align-items: center; gap: 10px; font: 24px var(--serif); color: var(--purple); padding: 0 6px 14px; border-bottom: 1px solid var(--line); }
 .links { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px 10px; margin-top: 12px; }
 .links a { display: flex; align-items: flex-start; gap: 11px; padding: 13px 10px; border-radius: 10px; transition: background .18s; }
-.links a:hover, .links a:focus-visible { background: #f5f0f8; }
+.links a:hover, .links a:focus-visible { background: var(--sage-wash); }
 .links svg { flex-shrink: 0; color: var(--purple); margin-top: 3px; }
 .links strong, .links small { display: block; line-height: 1.5; }
 .links strong { font-size: 15px; font-weight: 600; }

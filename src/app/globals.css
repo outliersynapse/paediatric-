@@ -1,20 +1,24 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-purple: #4a148c;
-  --color-plum: #30203f;
+  --color-purple: #7952A3;
+  --color-plum: #302638;
   --color-lilac: #f1ebf6;
   --font-sans: Arial, Helvetica, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
 }
 
 :root {
-  --purple: #4a148c;
-  --purple-dark: #351063;
-  --ink: #30203f;
+  --purple: #7952A3;
+  --purple-dark: #513372;
+  --ink: #302638;
   --muted: #69616e;
-  --paper: #faf9f6;
+  --paper: #F8F5FC;
   --lilac: #f1ebf6;
+  --sage: #A9BFA8;
+  --butter: #F6DF92;
+  --sage-wash: color-mix(in srgb, var(--sage) 34%, var(--paper));
+  --action-gradient: linear-gradient(115deg, var(--purple-dark), var(--purple) 75%, #69438d);
   --line: #e4dfe6;
   --serif: Georgia, "Times New Roman", serif;
 }
@@ -28,7 +32,7 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background: #fff;
+  background: var(--paper);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 15px;
   line-height: 1.7;
@@ -98,7 +102,7 @@ ul {
 }
 ::selection {
   background: #e1bee7;
-  color: #30203f;
+  color: #302638;
 }
 :focus-visible {
   outline: 3px solid #7e57c2;
@@ -182,7 +186,7 @@ section[id] {
 }
 .button-light {
   color: var(--purple);
-  background: #fff;
+  background: var(--paper);
 }
 .button-light:hover {
   background: #eee5f8;
@@ -290,7 +294,7 @@ section[id] {
   width: 44px;
   height: 44px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--paper);
   color: var(--purple);
   border-radius: 3px;
 }
@@ -443,7 +447,7 @@ section[id] {
 .trust-section {
   padding-block: 32px;
   border-bottom: 1px solid var(--line);
-  background: #fff;
+  background: var(--paper);
 }
 .trust-grid {
   display: grid;
@@ -505,7 +509,7 @@ section[id] {
   border: 1px solid var(--line);
   border-radius: 3px;
   overflow: hidden;
-  background: #fff;
+  background: var(--paper);
   display: flex;
   flex-direction: column;
   transition:
@@ -637,7 +641,7 @@ section[id] {
 }
 
 .consultancy-section {
-  background: #352046;
+  background: linear-gradient(110deg, var(--purple-dark), #63447e 72%, var(--purple));
   color: white;
   padding-block: 80px;
 }
@@ -677,17 +681,17 @@ section[id] {
   padding-block: 14px;
 }
 .consultancy-copy .eyebrow {
-  color: #d1b6e6;
+  color: var(--butter);
   margin-bottom: 21px;
 }
 .consultancy-copy h2 {
   font-size: 54px;
 }
 .consultancy-copy h2 em {
-  color: #dcc6ee;
+  color: var(--paper);
 }
 .consultancy-copy > p:not(.eyebrow) {
-  color: #ded3e5;
+  color: var(--paper);
   font-size: 13px;
   line-height: 1.9;
   margin-top: 24px;
@@ -709,7 +713,7 @@ section[id] {
 }
 .service-list li > span {
   font-size: 9px;
-  color: #bda4ce;
+  color: var(--paper);
   flex-shrink: 0;
 }
 .service-list li > svg {
@@ -949,7 +953,7 @@ section[id] {
 }
 
 .contact-section {
-  background: #fff;
+  background: var(--paper);
 }
 .contact-grid {
   display: grid;
@@ -1055,7 +1059,7 @@ section[id] {
 .form-field textarea {
   border: 1px solid #d8cfde;
   border-radius: 2px;
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
   padding: 11px 12px;
   min-height: 45px;
@@ -1601,7 +1605,7 @@ section[id] {
     top: 100%;
     left: 0;
     right: 0;
-    background: #fff;
+    background: var(--paper);
     border-bottom: 1px solid var(--line);
     padding: 15px 40px 25px;
     box-shadow: 0 15px 20px #30203f0a;
@@ -2762,9 +2766,9 @@ section[id] {
 /* Align the photograph with the outer hero edge. Its original landscape
    proportions keep the demonstration and all three faces in frame. */
 .hero {
-  --hero-surface: #efedf2;
+  --hero-surface: var(--paper);
   padding-top: clamp(120px, 10vw, 154px);
-  background: radial-gradient(ellipse at 88% 28%, #dad7dc, transparent 54%), var(--hero-surface);
+  background: radial-gradient(ellipse at 88% 28%, var(--sage-wash), transparent 54%), var(--hero-surface);
   overflow: clip;
 }
 .hero .hero-visual {
@@ -2798,7 +2802,7 @@ section[id] {
   transition: background-position .45s ease, box-shadow .3s ease, transform .3s ease;
 }
 .hero-actions .button-primary {
-  background-image: linear-gradient(110deg, #421274, #622495 45%, #8445b4 78%, #59218a);
+  background-image: var(--action-gradient);
   box-shadow: inset 0 1px 0 #ffffff30, 0 4px 12px #41126927;
 }
 .hero-actions .button-secondary {
@@ -2822,7 +2826,7 @@ section[id] {
   transition: background-position .35s ease, box-shadow .25s ease, border-color .25s ease;
 }
 .button-primary, .button-primary:hover {
-  background-image: linear-gradient(115deg, #351063, #56198a 48%, #74519a);
+  background-image: var(--action-gradient);
   background-size: 165% 100%;
   box-shadow: 0 4px 12px #40146417;
 }
@@ -2835,7 +2839,7 @@ section[id] {
 }
 .course-card, .bespoke-card, .detail-image { border-radius: 14px; }
 .section-heading, .testimonial-heading { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-.testimonials-section { background: linear-gradient(170deg, #f7f4f9, #eee7f3); }
+.testimonials-section { background: linear-gradient(170deg, var(--paper), var(--sage-wash)); }
 .testimonials-grid { gap: clamp(16px, 2vw, 28px); }
 .testimonials-grid figure, .testimonials-grid figure:last-child {
   background: #ffffffdc;
@@ -2870,7 +2874,7 @@ section[id] {
 /* The five equipment plates share one canvas, baseline and lighting direction. */
 .course-card .course-image {
   height: clamp(186px, 18vw, 224px);
-  background: radial-gradient(ellipse at 38% 24%, #f8f6fa, #ede7f1);
+  background: radial-gradient(ellipse at 38% 24%, var(--paper), var(--sage-wash));
 }
 .course-card .course-image img {
   object-fit: contain;
@@ -2973,3 +2977,15 @@ section[id] {
   .testimonial-sequence figure { width: auto; }
   .testimonial-pause, .testimonial-sequence[aria-hidden] { display: none; }
 }
+
+/* Supporting surfaces use sage with plum text. Butter marks small details. */
+.trust-section, .bespoke-card, .assessment-note, .sidebar-note { background: var(--sage-wash); }
+.bespoke-card .eyebrow, .bespoke-card .text-link { color: var(--purple-dark); }
+.experience-icon, .course-link > span { background: var(--sage); color: var(--ink); }
+.course-link:hover > span { background: var(--butter); }
+.course-number, .testimonial-line, .note-line { background: var(--butter); color: var(--ink); }
+.expertise-rule, .eyebrow-line { background: var(--purple); }
+.testimonial-sequence .quote-mark, .values-grid svg { color: var(--purple); }
+.testimonial-sequence figure, .course-card { border-color: var(--line); }
+.trust-item > svg { color: var(--purple-dark); }
+::selection { background: var(--butter); color: var(--ink); }

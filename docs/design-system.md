@@ -2,17 +2,16 @@
 
 ## Identity
 
-The original transparent Paediatric Training Solutions logo is used intact. No replacement symbol, redrawn logo or new accreditation was introduced. Original brand CSS established deep purple #4A148C and lilac family colours. The refined palette adds text and surface shades, not a new identity.
+The original logo retains its artwork and colours. Caroline’s palette uses soft lavender for approximately 60% of the visual field, brand purple for 30%, sage for 7% and butter yellow for 3%. Dark plum carries body text. These proportions guide visual emphasis across responsive layouts.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--purple` | `#4A148C` | Primary actions, links, display accents |
-| `--purple-dark` | `#351063` | Action hover |
-| `--ink` | `#30203F` | Headings and primary text |
-| `--muted` | `#69616E` | Supporting text |
-| `--paper` | `#FAF9F6` | Warm editorial surfaces |
-| `--lilac` | `#F1EBF6` | Supporting panels |
-| `--line` | `#E4DFE6` | Dividers |
+| `--paper` | `#F8F5FC` | Main backgrounds and reading surfaces |
+| `--purple` | `#7952A3` | Primary actions, navigation and heading accents |
+| `--purple-dark` | `#513372` | Deeper gradient stops and text on sage |
+| `--sage` | `#A9BFA8` | Supporting icons, panels and tinted surfaces |
+| `--butter` | `#F6DF92` | Small markers, selection and decorative rules |
+| `--ink` | `#302638` | Headings and primary text |
 
 ## Typography and space
 
