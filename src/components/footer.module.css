@@ -71,3 +71,84 @@
   .accreditation img { margin: 0; }
   .bottom { flex-wrap: wrap; padding-block: 14px; }
 }
+
+.footer {
+  border-top: 0;
+  padding-top: clamp(24px, 4vw, 56px);
+  background: linear-gradient(to bottom, transparent, var(--paper) 130px);
+}
+.enquiry {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 310px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: linear-gradient(114deg, var(--paper) 12%, var(--lilac) 78%);
+}
+.enquiryCopy {
+  z-index: 1;
+  padding: clamp(30px, 5vw, 72px);
+}
+.enquiryCopy h2 {
+  font-size: clamp(34px, 4.3vw, 64px);
+  line-height: 1.05;
+}
+.enquiryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 26px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  background: var(--action-gradient);
+  background-size: 150% 100%;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-position .25s ease;
+}
+.enquiryLink:hover { background-position: 100% 0; }
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  align-self: end;
+}
+.sageForm { fill: var(--sage); opacity: .49; }
+.lavenderForm { fill: var(--purple); opacity: .11; }
+.contours { fill: none; stroke: var(--purple); stroke-width: 1.1; opacity: .3; }
+.careIcon, .trainingIcon {
+  fill: var(--paper);
+  stroke: var(--purple);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pulse { fill: none; stroke: var(--purple-dark); }
+.trainingIcon path { fill: none; stroke-width: 1.6; }
+.careMark { stroke: var(--purple); stroke-width: 2; }
+.careMark circle { fill: var(--butter); }
+@media (prefers-reduced-motion: no-preference) {
+  .art[data-visible="true"] .careIcon { animation: settle 3.8s ease both; }
+  .art[data-visible="true"] .trainingIcon { animation: settle 3.4s .3s ease both; }
+  .art[data-visible="true"] .pulse { animation: trace 2.7s .35s ease both; }
+  @keyframes settle {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-9px); }
+  }
+  @keyframes trace {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  }
+}
+@media (max-width: 640px) {
+  .enquiry { grid-template-columns: minmax(0, 1fr); min-height: auto; }
+  .enquiryCopy { padding: 26px 25px 8px; }
+  .enquiryLink { margin-top: 19px; }
+  .art { max-width: 400px; justify-self: end; }
+}
