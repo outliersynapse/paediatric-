@@ -15,6 +15,7 @@ import {
   Stethoscope,
 } from "lucide-react";
 import {
+  additionalCourses,
   biography,
   consultancyDescription,
   consultancyServices,
@@ -23,12 +24,12 @@ import {
   expertise,
   heroDescription,
   testimonials,
-  trainingDescription,
   values,
 } from "@/data/content";
 import { ButtonLink, Eyebrow, TextLink } from "./ui";
 import { ContactForm } from "./contact-form";
 import { Reveal } from "./reveal";
+import trainingStyles from "./training-overview.module.css";
 
 export function Hero() {
   return (
@@ -192,50 +193,39 @@ export function CourseCard({
 }
 
 export function TrainingSection() {
+  const courseCount = courses.length + additionalCourses.length;
+
   return (
-    <section id="training" className="section training-section">
-      <div className="container">
+    <section id="training" aria-labelledby="training-heading" className="section">
+      <div className={`container ${trainingStyles.overview}`}>
         <Reveal>
-          <div className="section-heading">
-            <div>
-              <Eyebrow>Developing skills. Building confidence.</Eyebrow>
-              <h2>
-                Clinical Training <em>Courses</em>
-              </h2>
-            </div>
-            <p>{trainingDescription}</p>
+          <div className={trainingStyles.copy}>
+            <Eyebrow>Specialist Clinical Training</Eyebrow>
+            <h2 id="training-heading">
+              Building confidence. <em>Enhancing care.</em>
+            </h2>
+            <p className={trainingStyles.description}>
+              Explore our comprehensive range of nurse-led clinical training
+              courses designed to develop knowledge, practical skills and
+              confidence in delivering care.
+            </p>
+            <p className={trainingStyles.stat}>
+              <strong>{courseCount}</strong>
+              <span>Specialist training courses</span>
+            </p>
+            <ButtonLink href="/training">Explore All Training Courses</ButtonLink>
           </div>
         </Reveal>
-        <div className="course-grid">
-          {courses.map((course, index) => (
-            <CourseCard key={course.slug} course={course} index={index} />
-          ))}
-          <div className="bespoke-card">
-            <div className="bespoke-symbol">
-              <BookOpen size={32} strokeWidth={1.2} aria-hidden="true" />
-            </div>
-            <Eyebrow>Built around your organisation</Eyebrow>
-            <h3>
-              Bespoke training.
-              <br />
-              <em>Practical expertise.</em>
-            </h3>
-            <p>
-              Every organisation has different training requirements. We provide
-              bespoke, nurse-led clinical training tailored to your workforce,
-              service setting and the needs of the people you support.
-            </p>
-            <TextLink href="/training">View All Training Courses</TextLink>
+        <Reveal delay={0.1}>
+          <div className={trainingStyles.image}>
+            <Image
+              src="/assets/home-1.png"
+              alt="A nurse demonstrates a clinical skill on a paediatric training mannequin while two colleagues observe"
+              fill
+              sizes="(max-width: 767px) 100vw, (max-width: 1440px) 51vw, 700px"
+            />
           </div>
-        </div>
-        <div className="training-bottom">
-          <p>
-            Healthcare. Education. Social care.
-            <br />
-            <strong>Specialist learning for the people you support.</strong>
-          </p>
-          <TextLink href="/training">View All Training Courses</TextLink>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
