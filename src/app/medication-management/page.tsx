@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/data/site";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, ClipboardCheck, ArrowRight } from "lucide-react";
 import { medication } from "@/data/content";
 import { ButtonLink, Eyebrow } from "@/components/ui";
-export const metadata: Metadata = { title: "Medication Management Training" };
+export const metadata = pageMetadata("/medication-management", "Medication Management Training", "Explore the Medication Management course overview, learning outcomes and practical learning for staff supporting children and young people with prescribed medicines.");
 export default function MedicationManagement() {
   return (
     <main id="main-content">
@@ -24,7 +24,7 @@ export default function MedicationManagement() {
                 Training
               </h1>
               <p>{medication.overview[0]}</p>
-              <ButtonLink href="/#contact">Enquire Now</ButtonLink>
+              <ButtonLink href="/contact">Enquire Now</ButtonLink>
             </div>
             <div className="detail-image">
               <Image
@@ -137,7 +137,7 @@ export default function MedicationManagement() {
               <h2>
                 Discuss your <em>training needs.</em>
               </h2>
-              <ButtonLink href="/#contact">Enquire Now</ButtonLink>
+              <ButtonLink href="/contact">Enquire Now</ButtonLink>
             </div>
           </div>
         </div>

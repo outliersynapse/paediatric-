@@ -12,7 +12,7 @@ export function Footer() {
         <div className={styles.enquiry}>
           <div className={styles.enquiryCopy}>
             <h2>Let’s talk about<br />your <em>training needs.</em></h2>
-            <Link href="/#contact" className={styles.enquiryLink}>
+            <Link href="/contact" className={styles.enquiryLink}>
               Make an enquiry <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>

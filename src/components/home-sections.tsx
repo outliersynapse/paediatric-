@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import {
   additionalCourses,
-  biography,
   consultancyDescription,
   consultancyServices,
   courses,
@@ -26,7 +25,7 @@ import {
   testimonials,
   values,
 } from "@/data/content";
-import { ButtonLink, Eyebrow, TextLink } from "./ui";
+import { ButtonLink, Eyebrow } from "./ui";
 import { ContactForm } from "./contact-form";
 import { Reveal } from "./reveal";
 import trainingStyles from "./training-overview.module.css";
@@ -49,8 +48,8 @@ export function Hero() {
           </h1>
           <p className="hero-description">{heroDescription}</p>
           <div className="hero-actions">
-            <ButtonLink href="#training">Explore Training</ButtonLink>
-            <ButtonLink href="#consultancy" secondary>
+            <ButtonLink href="/training">Explore Training</ButtonLink>
+            <ButtonLink href="/clinical-consultancy" secondary>
               Explore Consultancy
             </ButtonLink>
           </div>
@@ -268,7 +267,7 @@ export function ConsultancySection() {
               </li>
             ))}
           </ul>
-          <ButtonLink href="#contact" light>
+          <ButtonLink href="/contact" light>
             Enquire Now
           </ButtonLink>
         </div>
@@ -343,11 +342,33 @@ export function ExpertiseSection() {
   );
 }
 
-export function CarolineProfile({ full = false }: { full?: boolean }) {
+export function AboutIntroduction() {
+  return (
+    <section className="section caroline-section" aria-labelledby="about-intro">
+      <div className="container">
+        <Reveal>
+          <div className="detail-hero-grid">
+            <div>
+              <Eyebrow>About Us</Eyebrow>
+              <h2 id="about-intro">Paediatric <em>Training Solutions</em></h2>
+              <p>Founded by Caroline McKnight, we provide nurse-led training, competency assessment and clinical consultancy for children’s and adults’ services across the UK.</p>
+              <ButtonLink href="/about-us">Learn More About Us</ButtonLink>
+            </div>
+            <div className="detail-image">
+              <Image src="/assets/about-us-1.png" alt="Caroline McKnight, founder and Clinical Director" fill sizes="(max-width: 767px) 90vw, 45vw" />
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function CarolineProfile() {
   return (
     <section
       id="caroline"
-      className={`section caroline-section ${full ? "profile-full" : ""}`}
+      className="section caroline-section"
     >
       <div className="container caroline-grid">
         <div className="portrait-wrap">
@@ -364,32 +385,18 @@ export function CarolineProfile({ full = false }: { full?: boolean }) {
         </div>
         <div className="caroline-copy">
           <Eyebrow>Meet our founder</Eyebrow>
-          {full ? (
-            <h1>
-              Caroline <em>McKnight</em>
-            </h1>
-          ) : (
-            <h2>
-              Caroline <em>McKnight</em>
-            </h2>
-          )}
+          <h2>Caroline <em>McKnight</em></h2>
           <p className="profile-role">
             Founder & Clinical Director
             <br />
             <span>Registered Nurse (Child)</span>
           </p>
-          {(full ? biography : biography.slice(0, 2)).map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+          <p>Caroline founded Paediatric Training Solutions after more than 28 years in paediatric nursing and clinical leadership, including roles as NHS Matron and Registered Manager.</p>
+          <p>She leads the company’s nurse-led training and consultancy for children’s and adults’ services.</p>
           <div className="profile-credential">
             <BadgeCheck size={23} strokeWidth={1.5} aria-hidden="true" />
             <span>Individually C-CAF accredited care consultant</span>
           </div>
-          {full ? (
-            <ButtonLink href="/#contact">Discuss Your Requirements</ButtonLink>
-          ) : (
-            <TextLink href="/about-us">More About Caroline</TextLink>
-          )}
         </div>
       </div>
     </section>
@@ -441,15 +448,16 @@ export function Testimonials() {
   );
 }
 
-export function ContactSection() {
+export function ContactSection({ dedicated = false }: { dedicated?: boolean }) {
+  const Heading = dedicated ? "h1" : "h2";
   return (
     <section id="contact" className="section contact-section">
       <div className="container contact-grid">
         <div className="contact-copy">
           <Eyebrow>Let’s talk about your organisation</Eyebrow>
-          <h2>
+          <Heading>
             Contact <em>Us</em>
-          </h2>
+          </Heading>
           <p>
             Please tell us about your clinical training or clinical consultancy
             enquiry, and how we can support your organisation.

@@ -5,10 +5,14 @@ import {
   ConsultancySection,
   ValuesSection,
   ExpertiseSection,
-  CarolineProfile,
+  AboutIntroduction,
   Testimonials,
   ContactSection,
 } from "@/components/home-sections";
+export const metadata = {
+  description: "Specialist nurse-led clinical training, competency assessment and clinical consultancy for children’s and adults’ services across the UK.",
+  alternates: { canonical: "/" },
+};
 export default function Home() {
   return (
     <main id="main-content">
@@ -18,7 +22,7 @@ export default function Home() {
       <ConsultancySection />
       <ValuesSection />
       <ExpertiseSection />
-      <CarolineProfile />
+      <AboutIntroduction />
       <Testimonials />
       <ContactSection />
     </main>

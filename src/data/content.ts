@@ -3,8 +3,8 @@ export const navigation = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
   { label: "Training Courses", href: "/training" },
-  { label: "Clinical Consultancy", href: "/#consultancy" },
-  { label: "Contact Us", href: "/#contact" },
+  { label: "Clinical Consultancy", href: "/clinical-consultancy" },
+  { label: "Contact Us", href: "/contact" },
 ];
 export const heroDescription =
   "Expert nurse-led training, competency assessment and clinical consultancy for children's and adult services. Supporting safe, effective care through practical education, clinical governance and specialist expertise.";
@@ -43,22 +43,22 @@ export const courses = [
   },
 ];
 export const additionalCourses = [
-  "Tracheostomy Training",
-  "Oxygen Safety Training",
-  "Suction Awareness",
-  "BiPAP / CPAP",
-  "Paediatric Basic Life Support",
-  "Autism Awareness",
-  "Sepsis",
-  "Communication",
-  "Duty of Candour",
-  "Equality & Diversity",
-  "Mental Capacity",
-  "Transition to Adulthood",
-  "Professional Boundaries",
-  "Record Keeping",
-  "Safeguarding Children Level 2",
-  "Safeguarding Children Level 3",
+  { title: "Tracheostomy Training", slug: "tracheostomy-care-training" },
+  { title: "Oxygen Safety Training", slug: "oxygen-safety-training" },
+  { title: "Suction Awareness", slug: "suction-training" },
+  { title: "BiPAP / CPAP", slug: "cpap-bipap-training" },
+  { title: "Paediatric Basic Life Support", slug: "paediatric-basic-life-support" },
+  { title: "Autism Awareness", slug: "autism-awareness-training" },
+  { title: "Sepsis", slug: "sepsis-awareness-training" },
+  { title: "Communication", slug: "communication-training" },
+  { title: "Duty of Candour", slug: "duty-of-candour-training" },
+  { title: "Equality & Diversity", slug: "equality-diversity-inclusion" },
+  { title: "Mental Capacity", slug: "mental-capacity-training" },
+  { title: "Transition to Adulthood", slug: "transition-to-adult-services" },
+  { title: "Professional Boundaries", slug: "professional-boundaries-training" },
+  { title: "Record Keeping", slug: "record-keeping-training" },
+  { title: "Safeguarding Children Level 2", slug: "safeguarding-children-level-2" },
+  { title: "Safeguarding Children Level 3", slug: "safeguarding-children-level-3" },
 ];
 export const consultancyDescription =
   "Paediatric Training Solutions Ltd provides specialist, nurse-led clinical consultancy, regulatory compliance and leadership support for adult and children's health and social care services across the UK.";

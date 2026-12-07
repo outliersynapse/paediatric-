@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/data/site";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CourseCard } from "@/components/home-sections";
 import { additionalCourses, courses } from "@/data/content";
 import { ButtonLink, Eyebrow } from "@/components/ui";
-export const metadata: Metadata = { title: "Clinical Training Courses" };
+export const metadata = pageMetadata("/training", "Clinical Training Courses", "Browse 21 nurse-led courses for professionals in healthcare, education and social care, with training for children’s and adults’ services.");
 export default function Training() {
   return (
     <main id="main-content">
       <section className="page-intro">
         <div className="container">
-          <Eyebrow>Training catalogue · Phase 1 preview</Eyebrow>
+          <Eyebrow>Training catalogue</Eyebrow>
           <h1>
             Clinical Training <em>Courses</em>
           </h1>
@@ -38,23 +38,20 @@ export default function Training() {
               More ways to build <em>confidence.</em>
             </h2>
             <p>
-              These subjects are listed on the existing website. Full course
-              pages will follow in Phase 2; select a subject to discuss your
-              requirements.
+              Explore the remaining courses and find the right training for your team.
             </p>
             <div className="subject-grid">
-              {additionalCourses.map((title) => (
+              {additionalCourses.map(({ title, slug }) => (
                 <Link
-                  href="/#contact"
-                  key={title}
-                  aria-label={`Enquire about ${title}`}
+                  href={`/training/${slug}`}
+                  key={slug}
                 >
                   {title}
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
               ))}
             </div>
-            <ButtonLink href="/#contact">
+            <ButtonLink href="/contact">
               Enquire About Bespoke Training
             </ButtonLink>
           </div>

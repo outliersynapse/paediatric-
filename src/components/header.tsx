@@ -17,10 +17,10 @@ const panels = {
       icon: course.slug === "medication-management" ? Pill : GraduationCap,
     })),
   ],
-  "/#consultancy": [
-    { label: "Clinical Consultancy", description: "Clinical governance, audits and CQC preparation.", href: "/#consultancy", icon: ClipboardCheck },
+  "/clinical-consultancy": [
+    { label: "Clinical Consultancy", description: "Clinical governance, audits and CQC preparation.", href: "/clinical-consultancy", icon: ClipboardCheck },
     { label: "Caroline McKnight", description: "Meet our Founder & Clinical Director.", href: "/about-us", icon: Users },
-    { label: "Contact Us", description: "Discuss your consultancy requirements.", href: "/#contact", icon: Mail },
+    { label: "Contact Us", description: "Discuss your consultancy requirements.", href: "/contact", icon: Mail },
   ],
 };
 
@@ -83,7 +83,7 @@ export function Header() {
             </div>;
           })}
         </nav>
-        <Link href="/#contact" className={styles.cta} onClick={close}>Book Training <ArrowRight size={15}/></Link>
+        <Link href="/contact" className={styles.cta} onClick={close}>Book Training <ArrowRight size={15}/></Link>
         <button type="button" className={styles.toggle} ref={toggle} aria-controls={open ? "mobile-nav" : "main-nav"} aria-expanded={open} aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => {setOpen(!open); setActive("");}}>{open ? <X size={20}/> : <Menu size={20}/>}</button>
       </div>
     </header>

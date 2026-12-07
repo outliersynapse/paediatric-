@@ -1,66 +1,60 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { courses } from "@/data/content";
+import { additionalCourses, courses } from "@/data/content";
+import { courseDetails } from "@/data/course-details";
+import { pageMetadata } from "@/data/site";
 import { ButtonLink, Eyebrow } from "@/components/ui";
+import styles from "../../company.module.css";
+
+type CoursePageProps = { params: Promise<{ slug: string }> };
+const featuredCourses = courses.filter(({ slug }) => slug !== "medication-management");
+const detailCourses = [...featuredCourses, ...additionalCourses];
+
 export function generateStaticParams() {
-  return courses
-    .filter((c) => c.slug !== "medication-management")
-    .map((c) => ({ slug: c.slug }));
+  return detailCourses.map(({ slug }) => ({ slug }));
 }
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+
+async function getCourse({ params }: CoursePageProps) {
   const { slug } = await params;
-  return {
-    title: courses.find((c) => c.slug === slug)?.title || "Course preview",
-  };
+  const featured = featuredCourses.find((item) => item.slug === slug);
+  const course = featured ?? additionalCourses.find((item) => item.slug === slug);
+  if (!course) notFound();
+  return { course, featured, details: courseDetails[slug] };
 }
-export default async function CoursePreview({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const course = courses.find((c) => c.slug === slug);
-  if (!course || slug === "medication-management") notFound();
+
+export async function generateMetadata(props: CoursePageProps) {
+  const { course, details } = await getCourse(props);
+  return pageMetadata(`/training/${course.slug}`, course.title, details.overview);
+}
+
+export default async function CoursePage(props: CoursePageProps) {
+  const { course, featured, details } = await getCourse(props);
   return (
     <main id="main-content">
       <section className="section course-preview">
-        <div className="container detail-hero-grid">
+        <div className={`container ${styles.split}`}>
           <div>
-            <Link className="breadcrumb" href="/training">
-              ← All Training Courses
-            </Link>
-            <Eyebrow>Course preview · Phase 1</Eyebrow>
+            <Link className="breadcrumb" href="/training">← All Training Courses</Link>
+            <Eyebrow>Clinical Training</Eyebrow>
             <h1>{course.title}</h1>
-            <p>
-              This course is part of our clinical training catalogue. This
-              preview shows the proposed design; the full course content has not
-              been implemented in Phase 1.
-            </p>
-            <p>
-              Contact us to discuss training for your organisation, or explore
-              Medication Management for a complete course detail prototype.
-            </p>
+            <p>{details.overview}</p>
             <div className="preview-actions">
-              <ButtonLink href="/#contact">Enquire About Training</ButtonLink>
-              <Link className="text-link" href="/medication-management">
-                View Medication Management →
-              </Link>
+              <ButtonLink href="/contact">Enquire About Training</ButtonLink>
+              <a className="text-link" href={`https://www.paediatrictrainingsolutions.co.uk/${course.slug}`}>Full course information on the original website <span aria-hidden="true">→</span></a>
             </div>
           </div>
-          <div className="detail-image">
-            <Image
-              src={course.image}
-              alt={course.alt}
-              fill
-              sizes="(max-width: 767px) 100vw, 45vw"
-              priority
-            />
-          </div>
+          {featured ? (
+            <div className={styles.photo}>
+              <Image src={featured.image} alt={featured.alt} fill sizes="(max-width: 767px) 90vw, 45vw" />
+            </div>
+          ) : (
+            <aside className={styles.panel}>
+              <h2>Training for <em>your team</em></h2>
+              <p>Discuss the course and your organisation’s training needs with Paediatric Training Solutions.</p>
+              <Link className="text-link" href="/training">Browse all courses</Link>
+            </aside>
+          )}
         </div>
       </section>
     </main>

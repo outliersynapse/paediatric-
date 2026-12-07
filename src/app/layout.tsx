@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { PageScrollReset } from "@/components/page-scroll-reset";
+import { siteUrl } from "@/data/site";
 import "./globals.css";
 export const metadata: Metadata = {
+  metadataBase: siteUrl,
   title: {
     default: "Paediatric Training Solutions | Clinical Training & Consultancy",
     template: "%s | Paediatric Training Solutions",
@@ -21,6 +24,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Header />
+        <PageScrollReset />
         {children}
         <Footer />
       </body>
