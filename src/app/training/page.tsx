@@ -1,60 +1,51 @@
-import { pageMetadata } from "@/data/site";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { CourseCard } from "@/components/home-sections";
-import { additionalCourses, courses } from "@/data/content";
+import { CourseCatalogue } from "@/components/course-catalogue";
 import { ButtonLink, Eyebrow } from "@/components/ui";
-export const metadata = pageMetadata("/training", "Clinical Training Courses", "Browse 21 nurse-led courses for professionals in healthcare, education and social care, with training for children’s and adults’ services.");
+import { catalogue } from "@/data/catalogue";
+import { pageMetadata } from "@/data/site";
+import styles from "@/components/catalogue.module.css";
+import layout from "../company.module.css";
+
+export const metadata = pageMetadata(
+  "/training",
+  "Clinical Training Courses",
+  "Search 21 specialist nurse-led clinical training courses for children's and adults' services across health, education and social care.",
+);
+
 export default function Training() {
   return (
     <main id="main-content">
-      <section className="page-intro">
+      <section className={`page-intro ${styles.catalogueIntro}`}>
         <div className="container">
+          <Link className="breadcrumb" href="/">← Back to Home</Link>
           <Eyebrow>Training catalogue</Eyebrow>
-          <h1>
-            Clinical Training <em>Courses</em>
-          </h1>
+          <h1>Clinical Training <em>Courses</em></h1>
           <p>
-            Paediatric and Adult Clinical Training Courses for healthcare,
-            education and social care professionals, supporting safe, confident
-            and competent practice.
-          </p>
-          <p>
-            Explore our courses below or contact us to discuss a tailored
-            programme for your organisation.
+            Explore nurse-led training for paediatric and adult services in healthcare,
+            education and social care. Browse the catalogue or ask about training
+            tailored to your organisation.
           </p>
         </div>
       </section>
-      <section className="section catalogue">
-        <div className="container">
-          <div className="course-grid">
-            {courses.map((course, index) => (
-              <CourseCard key={course.slug} course={course} index={index} />
-            ))}
-          </div>
-          <div className="catalogue-more">
-            <Eyebrow>Further subjects from our training catalogue</Eyebrow>
-            <h2>
-              More ways to build <em>confidence.</em>
-            </h2>
+      <section className={`section ${styles.catalogueResults}`} aria-label="Find a training course">
+        <div className="container"><CourseCatalogue courses={catalogue} /></div>
+      </section>
+      <section className={`section ${styles.bespoke}`}>
+        <div className={`container ${layout.split}`}>
+          <div>
+            <Eyebrow>Tailored to your workforce</Eyebrow>
+            <h2>Bespoke <em>training solutions</em></h2>
             <p>
-              Explore the remaining courses and find the right training for your team.
+              We tailor nurse-led clinical skills training, refresher sessions and
+              competency assessment to your team, care setting and the people you support.
             </p>
-            <div className="subject-grid">
-              {additionalCourses.map(({ title, slug }) => (
-                <Link
-                  href={`/training/${slug}`}
-                  key={slug}
-                >
-                  {title}
-                  <ArrowRight size={17} aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-            <ButtonLink href="/contact">
-              Enquire About Bespoke Training
-            </ButtonLink>
+            <ButtonLink href="/contact">Enquire About Bespoke Training</ButtonLink>
           </div>
+          <ul>
+            <li>Training tailored to the needs of your service and workforce.</li>
+            <li>Flexible scheduling, including evening, night and weekend sessions.</li>
+            <li>Practical competency assessment and sign-off where appropriate.</li>
+          </ul>
         </div>
       </section>
     </main>
