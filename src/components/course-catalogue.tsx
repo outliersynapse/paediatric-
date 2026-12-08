@@ -39,7 +39,7 @@ export function CourseCatalogue({ courses }: { courses: CatalogueCourse[] }) {
         {results.map(({ title, slug, href }) => (
           <article className={styles.card} key={slug}>
             <Link href={href} className={styles.cardLink}>
-              <CourseArt slug={slug} />
+              <CourseArt slug={slug} decorative />
               <div className={styles.cardBody}>
                 <h2>{title}</h2>
                 <span className={styles.cardAction}>View course <ArrowRight size={17} aria-hidden="true" /></span>

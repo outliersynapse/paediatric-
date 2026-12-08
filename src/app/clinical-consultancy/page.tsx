@@ -33,7 +33,8 @@ export default function ClinicalConsultancy() {
             <ButtonLink href="/contact">Enquire About Consultancy</ButtonLink>
           </div>
           <div className={styles.photo}>
-            <Image src="/assets/home-7.jpg" alt="Healthcare professionals taking part in a group discussion" fill sizes="(max-width: 767px) 90vw, 45vw" />
+            <Image src="/assets/photography/uk-care-team.webp" alt="A discussion with health service staff in a UK hospital" fill sizes="(max-width: 767px) 90vw, 45vw" />
+            <a className={styles.photoCredit} href="/image-credits.txt">Photo credit</a>
           </div>
         </div>
       </section>

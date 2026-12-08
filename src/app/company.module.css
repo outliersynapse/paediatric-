@@ -13,6 +13,17 @@
   background: var(--lilac);
 }
 .photo img { object-fit: cover; }
+.photoCredit {
+  position: absolute;
+  inset: auto 8px 8px auto;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .band {
   padding-block: clamp(45px, 7vw, 88px);
   background: var(--paper);

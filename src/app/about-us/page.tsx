@@ -31,7 +31,8 @@ export default function About() {
             <p>Caroline McKnight founded the company to help healthcare, education and social care teams support children and young people with complex health needs safely and confidently.</p>
           </div>
           <div className={styles.photo}>
-            <Image src="/assets/home-1.png" alt="A nurse demonstrates a clinical skill using a paediatric training mannequin" fill sizes="(max-width: 767px) 90vw, 45vw" />
+            <Image src="/assets/photography/scottish-paramedic-training.webp" alt="Scottish ambulance staff beside a mannequin in a clinical simulation room" fill sizes="(max-width: 767px) 90vw, 45vw" />
+            <a className={styles.photoCredit} href="/image-credits.txt">Photo credit</a>
           </div>
         </div>
       </section>

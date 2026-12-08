@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import {
   ArrowDown,
   ArrowRight,
@@ -140,57 +139,6 @@ export function TrustSection() {
   );
 }
 
-export function CourseCard({
-  course,
-  index,
-}: {
-  course: (typeof courses)[number];
-  index: number;
-}) {
-  return (
-    <article className="course-card">
-      <Link
-        href={
-          course.slug === "medication-management"
-            ? "/medication-management"
-            : `/training/${course.slug}`
-        }
-        className="course-image-link"
-        tabIndex={-1}
-        aria-hidden="true"
-      >
-        <div className="course-image">
-          <Image
-            src={`/assets/course-art/${course.slug}.svg`}
-            alt=""
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"
-          />
-          <span className="course-number">0{index + 1}</span>
-        </div>
-      </Link>
-      <div className="course-card-body">
-        <p className="course-type">Clinical training</p>
-        <h3>{course.title}</h3>
-        <Link
-          href={
-            course.slug === "medication-management"
-              ? "/medication-management"
-              : `/training/${course.slug}`
-          }
-          className="course-link"
-          aria-label={`View course: ${course.title}`}
-        >
-          View Course
-          <span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </span>
-        </Link>
-      </div>
-    </article>
-  );
-}
-
 export function TrainingSection() {
   const courseCount = courses.length + additionalCourses.length;
 
@@ -218,8 +166,8 @@ export function TrainingSection() {
         <Reveal delay={0.1}>
           <div className={trainingStyles.image}>
             <Image
-              src="/assets/home-1.png"
-              alt="A nurse demonstrates a clinical skill on a paediatric training mannequin while two colleagues observe"
+              src="/assets/photography/uk-clinical-simulation.webp"
+              alt="A clinician uses airway equipment on a training mannequin in a UK simulation exercise"
               fill
               sizes="(max-width: 767px) 100vw, (max-width: 1440px) 51vw, 700px"
             />
@@ -355,7 +303,7 @@ export function AboutIntroduction() {
               <ButtonLink href="/about-us">Learn More About Us</ButtonLink>
             </div>
             <div className="detail-image">
-              <Image src="/assets/about-us-1.png" alt="Caroline McKnight, founder and Clinical Director" fill sizes="(max-width: 767px) 90vw, 45vw" />
+              <Image src="/assets/photography/uk-clinical-team-training.webp" alt="UK paramedics practise clinical skills on a training mannequin" fill sizes="(max-width: 767px) 90vw, 45vw" />
             </div>
           </div>
         </Reveal>

@@ -14,32 +14,22 @@ export const courses = [
   {
     title: "Anaphylaxis Awareness (Benedict's Law)",
     slug: "anaphylaxis",
-    image: "/assets/home-2.jpg",
-    alt: "Anaphylaxis awareness training equipment",
   },
   {
     title: "Epilepsy Awareness & Buccal Midazolam",
     slug: "epilepsy-awareness",
-    image: "/assets/home-3.jpg",
-    alt: "Epilepsy awareness clinical training",
   },
   {
     title: "Enteral Feeding",
     slug: "enteral-feeding",
-    image: "/assets/home-4.png",
-    alt: "Enteral feeding training equipment",
   },
   {
     title: "Medication Management",
     slug: "medication-management",
-    image: "/assets/home-5.jpg",
-    alt: "Medicines and medication management training materials",
   },
   {
     title: "Asthma Awareness",
     slug: "asthma-awareness",
-    image: "/assets/home-6.jpg",
-    alt: "Asthma awareness training equipment",
   },
 ];
 export const additionalCourses = [
