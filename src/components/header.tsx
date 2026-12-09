@@ -3,20 +3,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Mail, Menu, ShieldCheck, Users, X } from "lucide-react";
 import { navigation } from "@/data/content";
 import styles from "./header.module.css";
 
 const panels = {
   "/training": [
-    { label: "Clinical Training Courses", description: "Explore the full training catalogue.", href: "/training" },
-    { label: "Bespoke training", description: "Tailored programmes and flexible scheduling.", href: "/training#bespoke-training" },
-    { label: "Training enquiries", description: "Discuss practical training and competency assessment.", href: "/contact" },
+    { label: "Clinical Training Courses", description: "Explore the full training catalogue.", href: "/training", icon: BookOpen },
+    { label: "Bespoke training", description: "Tailored programmes and flexible scheduling.", href: "/training#bespoke-training", icon: Users },
+    { label: "Training enquiries", description: "Discuss practical training and competency assessment.", href: "/contact", icon: Mail },
   ],
   "/clinical-consultancy": [
-    { label: "Clinical Consultancy", description: "Clinical governance, audits and CQC preparation.", href: "/clinical-consultancy" },
-    { label: "Caroline McKnight", description: "Meet our Founder & Clinical Director.", href: "/about-us" },
-    { label: "Contact Us", description: "Discuss your consultancy requirements.", href: "/contact" },
+    { label: "Clinical Consultancy", description: "Clinical governance, audits and CQC preparation.", href: "/clinical-consultancy", icon: ClipboardCheck },
+    { label: "Caroline McKnight", description: "Meet our Founder & Clinical Director.", href: "/about-us", icon: Users },
+    { label: "Contact Us", description: "Discuss your consultancy requirements.", href: "/contact", icon: Mail },
   ],
 };
 
@@ -35,7 +35,7 @@ export function Header() {
     const outside = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) close();
     };
-    const media = window.matchMedia("(max-width: 1100px), (hover: none) and (pointer: coarse)");
+    const media = window.matchMedia("(min-width: 1101px)");
     document.addEventListener("pointerdown", outside);
     media.addEventListener("change", close);
     window.addEventListener("popstate", close);
@@ -71,9 +71,9 @@ export function Header() {
                 {links && <button type="button" data-disclosure aria-label={label + " options"} aria-expanded={expanded} aria-controls={`nav-panel-${i}`} onClick={() => setActive(expanded ? "" : href)}><ChevronDown size={14}/></button>}
               </div>
               {links && <div id={`nav-panel-${i}`} className={styles.panel} data-expanded={expanded} inert={!expanded}>
-                <div className={styles.panelTitle}>{label}</div>
-                <div className={styles.links}>{links.map(({label: title, href: dest, description}) =>
-                  <Link href={dest} onClick={close} key={dest}><span><strong>{title}</strong><small>{description}</small></span><ArrowRight size={15} aria-hidden="true" /></Link>
+                <div className={styles.panelTitle}>{href === "/training" ? <BookOpen size={19}/> : <ShieldCheck size={19}/>} {label}</div>
+                <div className={styles.links}>{links.map(({label: title, href: dest, description, icon: Icon}) =>
+                  <Link href={dest} onClick={close} key={dest}><Icon size={19} strokeWidth={1.6}/><span><strong>{title}</strong><small>{description}</small></span></Link>
                 )}</div>
               </div>}
             </div>;

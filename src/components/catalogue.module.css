@@ -1,4 +1,4 @@
-.catalogueIntro:global(.page-intro) { padding-block: clamp(16px, 2.7vw, 36px); background: var(--lilac-soft); }
+.catalogueIntro:global(.page-intro) { padding-block: clamp(20px, 3vw, 40px); }
 .catalogueResults:global(.section) { padding-top: 20px; }
 .searchBar {
   display: flex;
@@ -23,34 +23,59 @@
 .searchInput:focus-within { outline: 2px solid var(--purple); outline-offset: 2px; }
 .searchInput svg { flex: none; }
 .searchInput input { width: 100%; min-height: 48px; color: var(--ink); outline: none; }
-.grid { border-top: 1px solid var(--line); }
-.card { min-width: 0; border-bottom: 1px solid var(--line); }
-.cardLink { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 14px; padding: 13px 10px; }
-.cardLink:has(> .art) { grid-template-columns: minmax(80px, 10%) minmax(0, 1fr); }
-.cardLink:is(:hover, :focus-visible) { background: var(--lilac-soft); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 20px); }
+.card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--polish-surface);
+  box-shadow: var(--polish-elevation);
+}
+.card:hover, .card:focus-within { border-color: var(--purple); box-shadow: var(--polish-lift); }
+.cardLink { display: grid; grid-template-rows: auto 1fr; height: 100%; border-radius: inherit; }
 .art {
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 1.35;
-  border-radius: 4px;
-  background: var(--lilac-soft);
+  aspect-ratio: 2.7;
+  border-radius: 10px 10px 0 0;
+  background: radial-gradient(ellipse at 42% 26%, white, transparent 72%), var(--lilac-soft);
   overflow: hidden;
 }
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, #ffffff85 50%, transparent 62%) 100% 0 / 240% 100%;
+}
 .originalArt { object-fit: contain; padding: 8px; }
+.art span {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--purple);
+  background: color-mix(in srgb, var(--paper) 76%, transparent);
+}
 .equipmentArt {
   display: block;
-  width: min(84%, 180px);
+  width: min(52%, 180px);
   height: auto;
 }
-.cardBody { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr) max-content; align-items: center; gap: 14px; }
+.cardBody { display: grid; grid-template-rows: auto 1fr auto; padding: 12px 15px; }
 .cardBody h2 { font-size: clamp(18px, 1.65vw, 24px); line-height: 1.22; overflow-wrap: anywhere; }
-.cardBody p { font-size: .94rem; line-height: 1.5; }
+.cardBody p { margin-top: 7px; font-size: .94rem; line-height: 1.5; }
 .cardAction {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  margin-top: 11px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
   color: var(--purple);
   font-size: .94rem;
   font-weight: 600;
@@ -62,24 +87,22 @@
 .facts { display: grid; gap: 20px; }
 .facts dt { color: var(--ink); font-weight: 600; }
 .facts dd { margin: 3px 0 0; color: var(--muted); }
-.detailArt { overflow: hidden; border-left: 2px solid var(--line); }
-.detailArt .art { border-radius: 0; aspect-ratio: 2.5; background: var(--paper); }
-.detailArt .facts { padding: 14px 16px; background: var(--paper); }
+.detailArt { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--polish-elevation); }
+.detailArt .art { border-radius: 0; aspect-ratio: 3.1; }
+.detailArt .facts { padding: 14px 16px; background: white; }
 .heroAction { margin-top: 18px; }
 @media (max-width: 960px) {
-  .cardBody { grid-template-columns: minmax(0, 1fr) max-content; gap: 5px 15px; }
-  .cardBody p { grid-area: 2 / 1; }
-  .cardAction { grid-area: 1 / 2 / span 2; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 }
-@media (max-width: 620px) {
-  .cardLink { gap: 7px 11px; }
-  .cardLink .art { width: 80px; }
-  .cardBody { display: contents; }
-  .cardBody p, .cardAction { grid-area: auto / 1 / auto / -1; }
-  .cardAction { justify-content: flex-start; }
+@media (max-width: 520px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cardLink { transition: background-color .2s ease; }
-  .cardAction svg { transition: transform .2s ease; }
-  .cardLink:is(:hover, :focus-visible) .cardAction svg { transform: translateX(3px); }
+  .card { transition: border-color .24s ease, box-shadow .24s ease, transform .24s ease; }
+  .card .art::after { transition: background-position .48s ease; }
+  .card:focus-within .art::after { background-position: 0 0; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover { transform: translateY(-2px); }
+  .card:hover .art::after { background-position: 0 0; }
 }

@@ -24,8 +24,8 @@ const services = [
 export default function ClinicalConsultancy() {
   return (
     <main id="main-content">
-      <section className={`page-intro ${styles.consultancyIntro}`}>
-        <div className={`container ${styles.consultancyLead}`}>
+      <section className="page-intro">
+        <div className={`container ${styles.split}`}>
           <div>
             <Eyebrow>Supporting UK care services</Eyebrow>
             <h1>Clinical <em>Consultancy</em></h1>
@@ -39,9 +39,9 @@ export default function ClinicalConsultancy() {
         </div>
       </section>
       <section className="section">
-        <div className={`container ${styles.editorialSection} ${styles.consultancyServices}`}>
+        <div className="container">
           <h2>How we can help</h2>
-          <Reveal className={`${styles.editorialList} ${styles.consultancyIndex}`}>
+          <Reveal className={styles.editorialList}>
             {services.map(([title, description]) => <article key={title}><h3>{title}</h3><p>{description}</p></article>)}
           </Reveal>
         </div>

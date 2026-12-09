@@ -33,19 +33,14 @@ export function ClinicalCredibility() {
       <div className="container">
         <Reveal className={styles.credibility}>
           <div>
-            <Eyebrow>Meet Our Founder &amp; Clinical Director</Eyebrow>
-            <h2 id="leadership-heading">Caroline McKnight</h2>
-            <p className={styles.role}>Registered Nurse (Child) · Founder &amp; Clinical Director</p>
-          </div>
-          <div className={styles.years}>
-            <strong>28+</strong> <span>years in nursing and clinical leadership</span>
-          </div>
-          <div className={styles.bio}>
-            <p>Caroline draws on senior NHS and independent-sector experience as a Matron and Registered Manager and is individually accredited by C-CAF as a care consultant.</p>
-            <TextLink href="/about-us#caroline">Meet Caroline</TextLink>
+            <h2 className={styles.years} id="leadership-heading"><strong>28+</strong> <span>years in nursing and clinical leadership</span></h2>
+            <div className={styles.bio}>
+              <p><strong>Led by Caroline McKnight</strong>, Registered Nurse (Child) and Clinical Director. Caroline draws on senior NHS and independent-sector experience as a Matron and Registered Manager and is individually accredited by C-CAF as a care consultant.</p>
+              <TextLink href="/about-us#caroline">Meet Caroline</TextLink>
+            </div>
           </div>
           <div className={`editorial-photo ${styles.photo} ${styles.portrait}`}>
-            <Image src="/assets/about-us-1.png" alt="Caroline McKnight, Founder and Clinical Director" fill sizes="(max-width: 620px) 52vw, (max-width: 1200px) 38vw, 420px" />
+            <Image src="/assets/about-us-1.png" alt="Caroline McKnight, Founder and Clinical Director" fill sizes="(max-width: 560px) 90px, (max-width: 760px) 150px, 250px" />
           </div>
         </Reveal>
       </div>
