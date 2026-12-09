@@ -53,7 +53,7 @@ export function TrainingOverview() {
             <p className={styles.intro}>Face-to-face, online and out-of-hours delivery is available by arrangement.</p>
           </div>
           <div className={`editorial-photo ${styles.photo} ${styles.trainingPhoto}`}>
-            <Image src="/assets/original/bespoke-training.webp" alt="Caroline McKnight with a resuscitation training mannequin" fill sizes={responsiveImage} />
+            <Image src="/assets/original/bespoke-training.webp" alt="Caroline McKnight with a resuscitation training mannequin" fill sizes="(max-width: 390px) 92vw, (max-width: 760px) 340px, 365px" />
           </div>
         </Reveal>
         <Reveal className={styles.trainingTopics}>

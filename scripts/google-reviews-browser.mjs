@@ -95,7 +95,7 @@ try {
     });
     await page.goto(base);
     const section = page.locator(".testimonials-section");
-    await section.scrollIntoViewIfNeeded();
+    await section.locator("h2").evaluate(heading => heading.scrollIntoView({ behavior: "instant", block: "center" }));
     await expect(section.getByText(message, { exact: true })).toBeVisible();
     await expect(section.locator(".testimonial-sequence[aria-hidden]")).toHaveCount(0);
     console.log(`Verified ${name} review state`);

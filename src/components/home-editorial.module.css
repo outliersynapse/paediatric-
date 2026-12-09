@@ -14,8 +14,8 @@
 .photo { position: relative; aspect-ratio: 1.38; overflow: hidden; border-radius: 16px; background: var(--lilac); }
 .heroPhoto { aspect-ratio: 1.53; }
 .heroPhoto img { object-position: center 45%; }
-.trainingPhoto { aspect-ratio: 1.42; }
-.trainingPhoto img { object-position: center 43%; }
+.trainingPhoto { width: min(100%, 365px); aspect-ratio: 19 / 20; justify-self: center; }
+.trainingPhoto img { object-position: center 36%; }
 .credibility { padding-block: clamp(20px, 2.9vw, 40px); background: var(--polish-band); color: white; }
 .credibilityGrid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(14px, 3vw, 42px); align-items: center; }
 .credibility :is(p, a) { color: white; }
@@ -68,7 +68,7 @@
 @media (max-width: 760px) {
   .feature, .founder, .credibilityGrid { grid-template-columns: minmax(0, 1fr); }
   .heroPhoto { aspect-ratio: 1.6; }
-  .trainingPhoto { aspect-ratio: 1.48; }
+  .trainingPhoto { width: min(100%, 340px); }
   .consultancy .photo { grid-row: 2; }
   .portrait { width: min(76%, 320px); }
 }
