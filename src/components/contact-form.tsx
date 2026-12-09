@@ -147,7 +147,7 @@ export function ContactForm() {
         <textarea
           id="message"
           name="message"
-          rows={4}
+          rows={3}
           required
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? "message-error" : undefined}
