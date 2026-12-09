@@ -79,7 +79,7 @@ export function Header() {
             </div>;
           })}
         </nav>
-        <Link href="/contact" className={styles.cta} onClick={close}>Book Training <ArrowRight size={15}/></Link>
+        <Link href="/contact" className={`polish-action ${styles.cta}`} onClick={close}>Book Training <ArrowRight size={15}/></Link>
         <button type="button" className={styles.toggle} ref={toggle} aria-controls="main-nav" aria-expanded={open} aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => {setOpen(!open); setActive("");}}>{open ? <X size={21}/> : <Menu size={21}/>}</button>
       </div>
     </header>

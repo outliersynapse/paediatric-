@@ -52,7 +52,7 @@ export function CarolineProfile() {
       className="section caroline-section"
     >
       <div className="container caroline-grid">
-        <div className="portrait-wrap">
+        <div className="portrait-wrap editorial-photo">
           <Image
             src="/assets/about-us-1.png"
             alt="Caroline McKnight — profile image from the existing About Us page"

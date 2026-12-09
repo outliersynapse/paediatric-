@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ButtonLink, Eyebrow } from "@/components/ui";
+import { Reveal } from "@/components/reveal";
 import { consultancyDescription } from "@/data/content";
 import { pageMetadata } from "@/data/site";
 import styles from "../company.module.css";
@@ -32,7 +33,7 @@ export default function ClinicalConsultancy() {
             <p>Caroline combines more than 28 years of nursing experience with senior NHS and independent-sector leadership. She works with community and education settings as well as care providers to strengthen governance, prepare for inspection and develop staff.</p>
             <ButtonLink href="/contact">Enquire About Consultancy</ButtonLink>
           </div>
-          <div className={styles.photo}>
+          <div className={`editorial-photo ${styles.photo}`}>
             <Image src="/assets/original/community-consultancy.webp" alt="Care-service managers reviewing quality improvement plans around a table" fill sizes="(max-width: 767px) 90vw, 45vw" />
           </div>
         </div>
@@ -40,9 +41,9 @@ export default function ClinicalConsultancy() {
       <section className="section">
         <div className="container">
           <h2>How we can help</h2>
-          <div className={styles.editorialList}>
+          <Reveal className={styles.editorialList}>
             {services.map(([title, description]) => <article key={title}><h3>{title}</h3><p>{description}</p></article>)}
-          </div>
+          </Reveal>
         </div>
       </section>
       <section className={styles.band}>

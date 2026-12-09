@@ -70,10 +70,10 @@ export const supportAudiences = [
 ];
 
 export const trainingAreas = [
-  { title: "Complex care and clinical procedures", courses: ["enteral-feeding", "tracheostomy-care-training", "suction-training", "cpap-bipap-training", "oxygen-safety-training"] },
-  { title: "Medication safety and emergency response", courses: ["medication-management", "anaphylaxis", "epilepsy-awareness", "asthma-awareness", "paediatric-basic-life-support", "sepsis-awareness-training"] },
-  { title: "Safeguarding and professional practice", courses: ["safeguarding-children-level-2", "safeguarding-children-level-3", "duty-of-candour-training", "professional-boundaries-training", "record-keeping-training"] },
-  { title: "Communication, inclusion and transitions", courses: ["autism-awareness-training", "communication-training", "equality-diversity-inclusion", "mental-capacity-training", "transition-to-adult-services"] },
+  "Complex care and clinical procedures",
+  "Medication safety and emergency response",
+  "Safeguarding and professional practice",
+  "Communication, inclusion and transitions",
 ];
 export const values = [
   {

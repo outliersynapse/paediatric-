@@ -1,6 +1,6 @@
 .footer {
-  padding-top: var(--section-space);
-  background: var(--lilac);
+  padding-top: clamp(18px, 3vw, 38px);
+  background: var(--polish-wash);
   border-top: 1px solid var(--line);
 }
 .enquiry {
@@ -11,7 +11,8 @@
   grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
   align-items: center;
   border-radius: 13px;
-  background: var(--purple-dark);
+  background: var(--polish-band);
+  box-shadow: 0 1px 0 #ffffff35 inset, 0 8px 24px #32134f24;
   color: white;
 }
 .enquiryCopy { z-index: 1; padding: clamp(20px, 4vw, 47px); }

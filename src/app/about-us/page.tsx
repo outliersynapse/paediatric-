@@ -1,5 +1,6 @@
 import { CarolineProfile, ValuesSection } from "@/components/home-sections";
 import { ButtonLink, Eyebrow, TextLink } from "@/components/ui";
+import { Reveal } from "@/components/reveal";
 import { supportAudiences } from "@/data/content";
 import { pageMetadata } from "@/data/site";
 import styles from "../company.module.css";
@@ -24,11 +25,11 @@ export default function About() {
       <section className={styles.band}>
         <div className="container">
           <h2>Why we exist</h2>
-          <div className={styles.cards}>
+          <Reveal className={styles.cards}>
             <article><h3>Purpose</h3><p>Help teams develop the confidence and clinical competence to deliver safe, effective care for children and young people.</p></article>
             <article><h3>Mission</h3><p>Provide specialist nurse-led education and competency-based training that supports patient safety and best practice.</p></article>
             <article><h3>Vision</h3><p>Help services improve outcomes through clinical education so that every child receives high-quality care.</p></article>
-          </div>
+          </Reveal>
         </div>
       </section>
       <section className="section">

@@ -27,11 +27,11 @@
 .card {
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 11px;
-  background: #fff;
-  transition: border-color .2s ease, box-shadow .2s ease;
+  border-radius: 12px;
+  background: var(--polish-surface);
+  box-shadow: var(--polish-elevation);
 }
-.card:hover, .card:focus-within { border-color: var(--purple); box-shadow: 0 8px 22px #30263812; }
+.card:hover, .card:focus-within { border-color: var(--purple); box-shadow: var(--polish-lift); }
 .cardLink { display: grid; grid-template-rows: auto 1fr; height: 100%; border-radius: inherit; }
 .art {
   position: relative;
@@ -39,8 +39,15 @@
   place-items: center;
   aspect-ratio: 2.7;
   border-radius: 10px 10px 0 0;
-  background: var(--lilac-soft);
+  background: radial-gradient(ellipse at 42% 26%, white, transparent 72%), var(--lilac-soft);
   overflow: hidden;
+}
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, #ffffff85 50%, transparent 62%) 100% 0 / 240% 100%;
 }
 .originalArt { object-fit: contain; padding: 8px; }
 .art span {
@@ -74,13 +81,13 @@
   font-weight: 600;
 }
 .empty { margin-top: 24px; }
-.bespoke { border-top: 1px solid var(--line); background: var(--lilac-soft); }
+.bespoke { border-top: 1px solid var(--line); background: var(--polish-wash); }
 .bespoke p:not(:global(.eyebrow)) { max-width: 58ch; margin: 15px 0 20px; }
 .bespoke ul { display: grid; gap: 11px; padding-left: 19px; list-style: disc; }
 .facts { display: grid; gap: 20px; }
 .facts dt { color: var(--ink); font-weight: 600; }
 .facts dd { margin: 3px 0 0; color: var(--muted); }
-.detailArt { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
+.detailArt { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--polish-elevation); }
 .detailArt .art { border-radius: 0; aspect-ratio: 3.1; }
 .detailArt .facts { padding: 14px 16px; background: white; }
 .heroAction { margin-top: 18px; }
@@ -90,6 +97,12 @@
 @media (max-width: 520px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .card { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: border-color .24s ease, box-shadow .24s ease, transform .24s ease; }
+  .card .art::after { transition: background-position .48s ease; }
+  .card:focus-within .art::after { background-position: 0 0; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover { transform: translateY(-2px); }
+  .card:hover .art::after { background-position: 0 0; }
 }

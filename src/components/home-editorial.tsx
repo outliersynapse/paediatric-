@@ -1,8 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { catalogue } from "@/data/catalogue";
 import { consultancyServices, supportAudiences, trainingAreas } from "@/data/content";
+import { Reveal } from "./reveal";
 import { ButtonLink, Eyebrow, TextLink } from "./ui";
 import styles from "./home-editorial.module.css";
 
@@ -21,7 +19,7 @@ export function Hero() {
             <ButtonLink href="/contact" secondary>Make an Enquiry</ButtonLink>
           </div>
         </div>
-        <div className={`${styles.photo} ${styles.heroPhoto}`}>
+        <div className={`editorial-photo ${styles.photo} ${styles.heroPhoto}`}>
           <Image src="/assets/home-1.png" alt="A trainer demonstrates clinical skills on a paediatric mannequin with two learners" fill sizes={responsiveImage} priority />
         </div>
       </div>
@@ -47,30 +45,23 @@ export function TrainingOverview() {
   return (
     <section id="training" className={`section ${styles.training}`} aria-labelledby="training-heading">
       <div className="container">
-        <div className={styles.feature}>
+        <Reveal className={styles.feature}>
           <div>
             <Eyebrow>Specialist clinical training</Eyebrow>
             <h2 id="training-heading">Training for the care your team provides</h2>
             <p className={styles.intro}>We tailor nurse-led training to your workforce, service and the people you support. Programmes combine practical demonstrations and scenarios with competency assessment and documented sign-off where appropriate.</p>
             <p className={styles.intro}>Face-to-face, online and out-of-hours delivery is available by arrangement.</p>
-            <ButtonLink href="/training">Explore All {catalogue.length} Training Courses</ButtonLink>
           </div>
-          <div className={`${styles.photo} ${styles.trainingPhoto}`}>
+          <div className={`editorial-photo ${styles.photo} ${styles.trainingPhoto}`}>
             <Image src="/assets/original/bespoke-training.webp" alt="Caroline McKnight with a resuscitation training mannequin" fill sizes={responsiveImage} />
           </div>
-        </div>
-        <div className={styles.subjects}>
-          {trainingAreas.map(({ title, courses }) => (
-            <div key={title}>
-              <h3>{title}</h3>
-              <ul>
-                {catalogue.filter(({ slug }) => courses.includes(slug)).map((course) =>
-                  <li key={course.slug}><Link href={course.href}>{course.title} <ArrowUpRight size={13} aria-hidden="true" /></Link></li>
-                )}
-              </ul>
-            </div>
-          ))}
-        </div>
+        </Reveal>
+        <Reveal className={styles.trainingTopics}>
+          <ul className={styles.subjects}>
+            {trainingAreas.map(title => <li key={title}><h3>{title}</h3></li>)}
+          </ul>
+          <ButtonLink href="/training">Explore All Training Courses</ButtonLink>
+        </Reveal>
       </div>
     </section>
   );
@@ -79,8 +70,8 @@ export function TrainingOverview() {
 export function ConsultancyOverview() {
   return (
     <section id="consultancy" className={`section ${styles.consultancy}`} aria-labelledby="consultancy-heading">
-      <div className={`container ${styles.feature}`}>
-        <div className={styles.photo}>
+      <Reveal className={`container ${styles.feature}`}>
+        <div className={`editorial-photo ${styles.photo}`}>
           <Image src="/assets/home-7.jpg" alt="Healthcare professionals discussing their work in a meeting room" fill sizes={responsiveImage} />
         </div>
         <div>
@@ -90,7 +81,7 @@ export function ConsultancyOverview() {
           <ul className={styles.remit}>{consultancyServices.map(service => <li key={service}>{service}</li>)}</ul>
           <ButtonLink href="/clinical-consultancy" light>Explore Clinical Consultancy</ButtonLink>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -114,8 +105,8 @@ export function WhoWeSupport() {
 export function MeetCaroline() {
   return (
     <section className="section" aria-labelledby="meet-caroline-heading">
-      <div className={`container ${styles.founder}`}>
-        <div className={`${styles.photo} ${styles.portrait}`}>
+      <Reveal className={`container ${styles.founder}`}>
+        <div className={`editorial-photo ${styles.photo} ${styles.portrait}`}>
           <Image src="/assets/about-us-1.png" alt="Caroline McKnight, Founder and Clinical Director" fill sizes="(max-width: 760px) 72vw, 360px" />
         </div>
         <div>
@@ -124,7 +115,7 @@ export function MeetCaroline() {
           <p className={styles.intro}>Caroline founded Paediatric Training Solutions after seeing how difficult it could be for schools, care organisations and healthcare providers to support children with complex health needs. She built the service to give teams practical training and specialist support in the settings where they deliver care.</p>
           <ButtonLink href="/about-us">Learn More About Us</ButtonLink>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

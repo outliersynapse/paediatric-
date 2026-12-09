@@ -39,6 +39,17 @@ try {
       const [navBox, headingBox] = await Promise.all([header.boundingBox(), heading.boundingBox()]);
       assert.ok(navBox.y + navBox.height <= headingBox.y + 1, `${route} header overlap at ${width}`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, `${route} overflow`);
+      if (route === "/") {
+        const training = page.locator("#training");
+        await expect(training.getByRole("heading", { level: 3 })).toHaveText([
+          "Complex care and clinical procedures",
+          "Medication safety and emergency response",
+          "Safeguarding and professional practice",
+          "Communication, inclusion and transitions",
+        ]);
+        await expect(training.getByRole("link")).toHaveCount(1);
+        await expect(training.getByRole("link", { name: "Explore All Training Courses" })).toHaveAttribute("href", "/training");
+      }
       if (pages.includes(route) || width === 390 || width === 1440) {
         for (const image of await page.locator("main img, footer img").all()) {
           await image.scrollIntoViewIfNeeded();
