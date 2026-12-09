@@ -40,6 +40,19 @@ try {
       assert.ok(navBox.y + navBox.height <= headingBox.y + 1, `${route} header overlap at ${width}`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, `${route} overflow`);
       if (route === "/") {
+        await expect(page.locator("main h2")).toHaveText([
+          "Clinical Training",
+          "Healthcare Consultancy",
+          "Explore Our Training",
+          "28+ years in nursing and clinical leadership",
+          "Clinical Competency Assessments",
+          "Train-the-Trainer Enquiries",
+          "Bespoke Training",
+          "Client Testimonials & Google Reviews",
+          "Discuss your training or consultancy needs",
+          "Contact Us",
+        ]);
+        await expect(page.locator("footer").getByRole("heading", { name: "Discuss your training or consultancy needs" })).toHaveCount(0);
         const training = page.locator("#training");
         await expect(training.getByRole("heading", { level: 3 })).toHaveText([
           "Complex care and clinical procedures",
@@ -49,6 +62,8 @@ try {
         ]);
         await expect(training.getByRole("link")).toHaveCount(1);
         await expect(training.getByRole("link", { name: "Explore All Training Courses" })).toHaveAttribute("href", "/training");
+      } else {
+        await expect(page.locator("footer").getByRole("heading", { name: "Discuss your training or consultancy needs" })).toHaveCount(1);
       }
       if (pages.includes(route) || width === 390 || width === 1440) {
         for (const image of await page.locator("main img, footer img").all()) {

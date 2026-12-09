@@ -3,6 +3,8 @@
   background: var(--polish-wash);
   border-top: 1px solid var(--line);
 }
+.footer:not(:has(> .enquirySection)) { padding-top: 0; }
+.homeEnquiry { padding-block: clamp(16px, 2.4vw, 34px) 0; }
 .enquiry {
   isolation: isolate;
   position: relative;

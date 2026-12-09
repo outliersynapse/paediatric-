@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { email, navigation } from "@/data/content";
-import { FooterArt } from "./footer-art";
+import { FooterArt, FooterEnquiryOnInnerPages } from "./footer-art";
 import styles from "./footer.module.css";
 
 const providerBadges = [
@@ -12,20 +12,26 @@ const providerBadges = [
   { file: "aoht", label: "Association of Healthcare Trainers — Member" },
 ];
 
+export function EnquiryBanner({ homepage = false }: { homepage?: boolean }) {
+  return (
+    <section className={`container ${styles.enquirySection} ${homepage ? styles.homeEnquiry : ""}`} aria-labelledby="training-enquiry-heading">
+      <div className={styles.enquiry}>
+        <div className={styles.enquiryCopy}>
+          <h2 id="training-enquiry-heading">Discuss your training or consultancy needs</h2>
+          <Link href="/contact" className={styles.enquiryLink}>
+            Make an enquiry <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+        <FooterArt />
+      </div>
+    </section>
+  );
+}
+
 export function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className="container">
-        <div className={styles.enquiry}>
-          <div className={styles.enquiryCopy}>
-            <h2>Discuss your training or consultancy needs</h2>
-            <Link href="/contact" className={styles.enquiryLink}>
-              Make an enquiry <ArrowRight size={18} aria-hidden="true" />
-            </Link>
-          </div>
-          <FooterArt />
-        </div>
-      </div>
+      <FooterEnquiryOnInnerPages><EnquiryBanner /></FooterEnquiryOnInnerPages>
       <div className={`container ${styles.main}`}>
         <div>
           <Link href="/" aria-label="Paediatric Training Solutions home">
