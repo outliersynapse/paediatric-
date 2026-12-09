@@ -66,9 +66,17 @@
 .bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; padding-block: 13px; border-top: 1px solid var(--line); }
 .bottom p { color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
-  .art[data-visible="true"] .careIcon { animation: settle 2.8s ease both; }
-  .art[data-visible="true"] .trainingIcon { animation: settle 2.6s .2s ease both; }
-  @keyframes settle { 50% { transform: translateY(-5px); } }
+  .art[data-visible="true"] .careIcon { animation: settle 3.8s ease infinite both; }
+  .art[data-visible="true"] .trainingIcon { animation: settle 3.4s .3s ease infinite both; }
+  .art[data-visible="true"] .pulse { animation: trace 2.7s .35s ease infinite alternate both; }
+  @keyframes settle {
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-9px); }
+  }
+  @keyframes trace {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  }
 }
 @media (max-width: 640px) {
   .enquiry { grid-template-columns: minmax(0, 1fr); }
