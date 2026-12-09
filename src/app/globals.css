@@ -2911,7 +2911,7 @@ section[id] {
   gap: 8px;
   width: fit-content;
   min-height: 40px;
-  margin: 0 0 10px auto;
+  margin: 0;
   color: var(--purple);
   font-size: 13px;
   cursor: pointer;
@@ -2922,7 +2922,7 @@ section[id] {
   mask-image: linear-gradient(90deg, transparent, black 2%, black 98%, transparent);
 }
 .testimonial-track, .testimonial-sequence { display: flex; width: max-content; }
-.testimonial-track {
+.testimonial-marquee[data-animated="true"] .testimonial-track {
   animation: testimonial-scroll 42s linear infinite;
   will-change: transform;
 }
@@ -2947,6 +2947,8 @@ section[id] {
   font-size: 16px;
   line-height: 1.7;
   color: #51465a;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 .testimonial-sequence figcaption {
   margin-top: auto;
@@ -2957,11 +2959,28 @@ section[id] {
   color: var(--purple);
   font-size: 12px;
 }
-.testimonial-sequence figcaption span:last-child { color: var(--muted); }
-.testimonial-marquee:focus-within .testimonial-track,
-.testimonial-marquee:has(input:checked) .testimonial-track { animation-play-state: paused; }
+.testimonial-marquee[data-animated="true"]:focus-within .testimonial-track { animation-play-state: paused; }
 @media (hover: hover) {
-  .testimonial-marquee:hover .testimonial-track { animation-play-state: paused; }
+  .testimonial-marquee[data-animated="true"]:hover .testimonial-track { animation-play-state: paused; }
+}
+.testimonial-marquee[data-animated="false"] .testimonial-window,
+.testimonial-marquee:has(input:checked) .testimonial-window,
+.testimonial-window:has(:focus-visible),
+.testimonial-window:focus-visible {
+  overflow-x: auto;
+  mask-image: none;
+  padding-bottom: 8px;
+}
+.testimonial-marquee:has(input:checked) .testimonial-track,
+.testimonial-window:focus-visible .testimonial-track,
+.testimonial-window:has(:focus-visible) .testimonial-track {
+  animation: none;
+  will-change: auto;
+}
+.testimonial-marquee:has(input:checked) .testimonial-sequence[aria-hidden],
+.testimonial-window:focus-visible .testimonial-sequence[aria-hidden],
+.testimonial-window:has(:focus-visible) .testimonial-sequence[aria-hidden] {
+  display: none;
 }
 @keyframes testimonial-scroll {
   from { transform: translate3d(0, 0, 0); }
@@ -2972,11 +2991,53 @@ section[id] {
 }
 @media (prefers-reduced-motion: reduce) {
   .testimonial-window { mask-image: none; }
-  .testimonial-track { animation: none; will-change: auto; width: 100%; }
+  .testimonial-marquee[data-animated] .testimonial-track { animation: none; will-change: auto; width: 100%; }
   .testimonial-sequence { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); width: 100%; padding: 0; }
   .testimonial-sequence figure { width: auto; }
   .testimonial-pause, .testimonial-sequence[aria-hidden] { display: none; }
 }
+
+.review-toolbar,
+.review-summary,
+.review-summary p,
+.review-card-rating,
+.review-author,
+.review-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.review-toolbar { justify-content: space-between; margin-bottom: 14px; }
+.review-summary img { box-sizing: content-box; padding: 10px 10px 5px; }
+.review-summary p { margin: 0; }
+.review-stars {
+  position: relative;
+  display: inline-block;
+  color: var(--muted);
+  font: 600 17px/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+}
+.review-stars > span:last-child {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--purple-dark);
+}
+.review-stars > span:first-child { color: var(--line); }
+.review-card-rating { justify-content: space-between; margin-bottom: 12px; }
+.review-card-rating time, .review-rating-only, .review-status { color: var(--muted); }
+.review-card-rating time, .review-policy { font-size: 0.875rem; }
+.review-rating-only { margin: 0 0 24px; }
+.review-author { font-size: 0.9375rem; overflow-wrap: anywhere; }
+.review-avatar { border-radius: 50%; object-fit: cover; }
+.review-source, .review-author[href], .review-policy a { text-decoration: underline; text-underline-offset: 3px; }
+.review-source:hover, .review-author[href]:hover, .review-policy a:hover { color: var(--purple-dark); }
+.review-actions { margin-top: 22px; }
+.review-actions .button { max-width: 100%; white-space: normal; }
+.review-policy { color: var(--muted); margin-top: 18px; }
+.review-policy summary { cursor: pointer; width: fit-content; }
+.review-policy p { margin: 8px 0 0; }
 
 /* Supporting surfaces use sage with plum text. Butter marks small details. */
 .trust-section, .bespoke-card, .assessment-note, .sidebar-note { background: var(--sage-wash); }

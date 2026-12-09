@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "qa:browser": "node scripts/qa.mjs",
-    "qa:a11y": "node scripts/accessibility.mjs"
+    "qa:a11y": "node scripts/accessibility.mjs",
+    "test:reviews": "node --test scripts/google-reviews.test.mjs",
+    "qa:reviews": "node scripts/google-reviews-browser.mjs"
   },
   "dependencies": {
     "lucide-react": "1.75.0",

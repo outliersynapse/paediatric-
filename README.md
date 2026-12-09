@@ -40,7 +40,7 @@ The prototype includes `noindex, nofollow` metadata. This is an indexing prefere
 
 - Next.js App Router, TypeScript, Tailwind CSS 4, Lucide and a small Motion reveal component.
 - Semantic native components are sufficient for this scope; no additional shadcn component dependency was needed.
-- `src/data/content.ts`: business content, course catalogue, testimonials and medication detail, separate from presentation.
+- `src/data/content.ts`: business content, course catalogue and medication detail, separate from presentation.
 - `src/components/`: header/mobile navigation, buttons, page sections, form, reveal and footer.
 - `src/app/globals.css`: palette, typography, layout, component styling, breakpoints and reduced-motion rules.
 - `public/assets/`: original downloaded assets, without logo alteration or generated portraits.
@@ -69,6 +69,19 @@ npm run qa:a11y
 ```
 
 The scripts use the locally installed Chrome at `C:/Program Files/Google/Chrome/Application/chrome.exe`. Adjust `executablePath` in the two scripts if Chrome is installed elsewhere. `QA_URL` can override the default local URL. Browser screenshots and results are written under `qa/`. The scripts verify responsive overflow, page routes, images, mobile menu/Escape, required-field and email validation, demonstration submission, cleared values and browser storage. Axe checks WCAG 2 A/AA, 2.1 AA and 2.2 AA rules on representative desktop/mobile pages. Automated checks do not replace a manual accessibility audit.
+
+## Google reviews setup
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), select a project with billing enabled, enable **Places API (New)**, and create an API key restricted to **Places API (New)**. This key is for server requests. If the deployment has dedicated static egress, apply an IP restriction for that egress. [Google API key security guidance](https://developers.google.com/maps/api-security-best-practices)
+2. Find and verify the Place ID for Caroline’s Paediatric Training Solutions Google Business Profile. Use the [Google Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id) and confirm the results open the intended listing.
+3. In the existing [Vercel project](https://vercel.com/outliersynapse-projects/paediatric-), open **Settings → Environment Variables**. Add `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` to **Production**. Add them to **Preview** only if preview deployments should also request billable reviews. For local testing, copy `.env.example` to `.env.local`, set both values and restart Next.js. Keep the values out of Git.
+4. Open **Deployments**, then redeploy the latest production deployment. Open `/api/google-reviews` on that deployment and check for HTTP 200. On the homepage, scroll to **Trusted by Professionals**, verify the listing’s rating and review count, and open the read and write links to confirm they point to the correct business. [Vercel environment variable settings](https://vercel.com/docs/environment-variables/managing-environment-variables)
+
+The homepage requests fresh data when the reviews section enters the viewport. The endpoint uses a narrow field mask, a five-second timeout and no persistent caching. It shares concurrent requests and allows up to five requests per visitor and 30 upstream calls per minute in each running Vercel instance. Configure Google Cloud API quotas for a project-wide cap. Review requests use the Place Details Enterprise + Atmosphere billing tier, and Google returns at most five reviews. [Place Details documentation](https://developers.google.com/maps/documentation/places/web-service/place-details)
+
+HTTP 503 with `not_configured` means the deployment is missing one or both settings. For `upstream_unavailable` (502), check the Google Cloud API, billing, key restrictions and Place ID. HTTP 429 means the application rate limit was reached. The homepage displays a status message when reviews are unavailable.
+
+Run `npm run test:reviews` with Node.js 24 for the mocked API tests. With the app running, `npm run qa:reviews` verifies the carousel at desktop, tablet and mobile widths with synthetic test data.
 
 ## Dependency note
 

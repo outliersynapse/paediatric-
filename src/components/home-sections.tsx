@@ -21,12 +21,12 @@ import {
   email,
   expertise,
   heroDescription,
-  testimonials,
   values,
 } from "@/data/content";
 import { ButtonLink, Eyebrow } from "./ui";
 import { ContactForm } from "./contact-form";
 import { Reveal } from "./reveal";
+import { GoogleReviewCarousel } from "./google-review-carousel";
 import trainingStyles from "./training-overview.module.css";
 
 export function Hero() {
@@ -362,35 +362,9 @@ export function Testimonials() {
               Trusted by <em>Professionals</em>
             </h2>
           </div>
-          <p>Client feedback</p>
+          <p>Google reviews</p>
         </div>
-        <div className="testimonial-marquee">
-          <label className="testimonial-pause">
-            <input type="checkbox" /> Pause scrolling
-          </label>
-          <div className="testimonial-window" tabIndex={0} role="region" aria-label="Client testimonials">
-            <div className="testimonial-track">
-              {[false, true].map((duplicate) => (
-                <div className="testimonial-sequence" key={String(duplicate)} aria-hidden={duplicate || undefined}>
-                  {testimonials.map((item, i) => (
-                    <figure key={item.quote}>
-                      <span className="quote-mark" aria-hidden="true">&ldquo;</span>
-                      <blockquote>{item.quote}</blockquote>
-                      <figcaption>
-                        <span className="testimonial-line" />
-                        Client feedback<span>{item.date}</span>
-                      </figcaption>
-                      <span className="sr-only">
-                        Testimonial {i + 1} of {testimonials.length}. No individual attribution is provided
-                        on the source website.
-                      </span>
-                    </figure>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        <GoogleReviewCarousel />
       </div>
     </section>
   );

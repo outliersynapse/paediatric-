@@ -97,23 +97,6 @@ export const biography = [
   "Throughout my career, I saw first-hand the challenges faced by healthcare providers, schools, and care organisations supporting children with additional medical needs. I recognised a growing need for practical, evidence-based training that not only develops clinical skills but also gives professionals the confidence to provide safe, compassionate, and effective care.",
   "Paediatric Training Solutions Ltd was created to bridge the gap between healthcare, education, and care settings. By delivering bespoke training, consultancy, and clinical support, I help organisations equip their teams with the knowledge, skills, and confidence they need to achieve the highest standards of care and improve outcomes for the children and families they support.",
 ];
-export const testimonials = [
-  {
-    quote:
-      "Excellent company, able to deliver on a wide range of skills and topics with a high degree of experience and expertise from real world experience. Caroline is an excellent leader and one of the best nhs managers I've come across in almost 20 years of NHS leadership development!",
-    date: "October 2026",
-  },
-  {
-    quote:
-      "We recently used Paediatric Training Solutions for enteral feeding training and were very impressed with the quality of the course. The training was clear, professional and well delivered, with the information explained in a way that was easy for staff to understand and apply in practice. It also gave us confidence that our staff had received the appropriate training needed to meet our compliance requirements. A very professional and knowledgeable training provider.",
-    date: "August 2026",
-  },
-  {
-    quote:
-      "Excellent training delivered by knowledgeable and friendly instructors. The course was engaging, well organised, and highly relevant to clinical practice. I left feeling much more confident in my skills. Highly recommend Paediatric Training Solutions Ltd to anyone looking for high-quality paediatric training",
-    date: "August 2026",
-  },
-];
 export const medication = {
   overview: [
     "Safe medication management is important across health, education and social care, where people may support children and young people with prescribed medicines.",
