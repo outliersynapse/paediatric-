@@ -1,7 +1,7 @@
 import { ButtonLink } from "@/components/ui";
 export default function NotFound() {
   return (
-    <main id="main-content" className="section">
+    <main id="main-content" className="page-intro">
       <div className="container">
         <p className="eyebrow">Page not found</p>
         <h1>

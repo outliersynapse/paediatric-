@@ -1,95 +1,117 @@
 .hero {
-  padding-block: var(--section-space);
-  background: radial-gradient(ellipse at 90% 18%, var(--lilac-accent), transparent 63%), var(--polish-wash);
+  padding-block: clamp(16px, 3vw, 42px);
+  background: linear-gradient(180deg, var(--lilac-soft) 0 69%, transparent 69%);
 }
 .feature {
   display: grid;
-  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: center;
-  gap: clamp(22px, 4vw, 64px);
 }
-.heroCopy h1 { max-width: 14ch; color: var(--purple-dark); }
+.heroCopy {
+  grid-area: 1 / 1 / 2 / 7;
+  z-index: 1;
+  padding: clamp(20px, 3.4vw, 48px);
+  border-radius: 8px 2px 2px 8px;
+  background: var(--polish-band);
+  color: white;
+  box-shadow: 0 10px 28px #32134f24;
+}
+.heroCopy h1 { max-width: 16ch; color: white; font-size: clamp(33px, 3.55vw, 58px); }
+.heroCopy p { color: white; }
+.heroCopy :global(.eyebrow) { color: var(--lilac-accent); }
+.heroCopy a:focus-visible { outline-color: white; }
+.heroCopy :global(.button.button-primary) { color: var(--purple-dark); background: linear-gradient(115deg, white 42%, var(--lilac-accent), white 74%) 100% 0 / 220% 100%; }
+.heroCopy :global(.button.button-primary):is(:hover, :focus-visible) { background-position: 0 0; }
+.heroCopy :global(.button-secondary) { border-color: #ffffff9c; background: #ffffff10; color: white; }
+.heroCopy :global(.button-secondary):hover { background: #ffffff25; }
 .heroCopy > p:not(:global(.eyebrow)) { max-width: 44ch; margin-top: 16px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.photo { position: relative; aspect-ratio: 1.38; overflow: hidden; border-radius: 16px; background: var(--lilac); }
-.heroPhoto { aspect-ratio: 1.53; }
+.photo { position: relative; aspect-ratio: 1.38; overflow: hidden; border-radius: 7px; background: var(--lilac); }
+.heroPhoto { grid-area: 1 / 6 / 2 / -1; aspect-ratio: 1.48; margin-block: 18px 0; }
 .heroPhoto img { object-position: center 45%; }
 .services, .training, .leadership, .programmes { padding-block: clamp(12px, 1.8vw, 25px); }
 .services { padding-top: clamp(20px, 3vw, 42px); }
 .serviceGrid, .programmeGrid { display: grid; gap: clamp(10px, 1.4vw, 20px); }
 .serviceGrid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
 .serviceGrid article, .trainingPanel, .assessment, .programmeGrid article {
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--polish-surface);
-  box-shadow: var(--polish-elevation);
+  border-top: 1px solid var(--line);
 }
 .serviceGrid article, .programmeGrid article { padding: clamp(18px, 2.6vw, 34px); }
 .serviceGrid h2, .programmeGrid h2 { font-size: clamp(25px, 2.7vw, 36px); }
 .serviceGrid p, .programmeGrid p, .assessment p, .trainingPanel p { max-width: 55ch; margin-block: 8px 12px; }
 .serviceGrid .serviceTraining { background: var(--polish-wash); }
-.serviceGrid .serviceConsultancy { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; padding-right: 12px; }
-.servicePhoto { position: relative; overflow: hidden; border-radius: 10px; }
+.serviceGrid .serviceConsultancy { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; padding: clamp(14px, 2vw, 28px) 0 clamp(14px, 2vw, 28px) clamp(10px, 2vw, 28px); }
+.servicePhoto { position: relative; overflow: hidden; border-radius: 6px; }
 .servicePhoto img { object-fit: cover; }
-.trainingPanel { display: grid; gap: clamp(12px, 1.5vw, 22px); padding: clamp(16px, 2.4vw, 30px); }
+.trainingPanel { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 12px clamp(16px, 4vw, 55px); padding-block: clamp(15px, 2.1vw, 28px); }
 .trainingPanel p { margin-bottom: 0; }
-.trainingPanel > a { justify-self: start; }
-.subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; }
-.subjects li { padding: clamp(10px, 1.3vw, 16px) 0; border-bottom: 1px solid var(--line); }
+.trainingPanel > a { justify-self: start; grid-column: 2; }
+.subjects { display: grid; }
+.subjects li { padding: clamp(8px, 1.1vw, 14px) 0; border-bottom: 1px solid var(--line); }
+.subjects li:first-child { padding-top: 0; }
 .subjects h3 { font-size: clamp(17px, 1.55vw, 22px); color: var(--purple-dark); }
 .credibility {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 250px);
-  align-items: center;
-  gap: clamp(12px, 3.8vw, 48px);
-  padding: clamp(16px, 3.1vw, 42px);
-  border-radius: 16px;
-  background: var(--polish-band);
-  box-shadow: var(--polish-elevation);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr) minmax(0, .62fr);
+  grid-template-areas: "portrait intro intro" "portrait bio metric";
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--purple-dark);
+  overflow: hidden;
+}
+.credibility > div:first-child { grid-area: intro; background: var(--polish-band); padding: clamp(14px, 2.4vw, 34px); }
+.credibility > div:first-child,
+.years {
   color: white;
 }
-.credibility :is(p, a) { color: white; }
+.credibility :global(.eyebrow), .role { color: var(--lilac-accent); }
+.role { margin-top: 8px; }
+.bio { grid-area: bio; padding: clamp(14px, 2.4vw, 32px); background: var(--paper); }
 .bio p { max-width: 66ch; }
 .credibility a { margin-top: 7px; }
-.credibility a:focus-visible { outline-color: white; }
-.years { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 12px; }
+.years { grid-area: metric; display: grid; align-content: center; gap: 5px; padding: clamp(12px, 2vw, 26px); background: var(--purple); }
 .years strong { color: var(--lilac-accent); font: 800 clamp(49px, 7vw, 88px)/1 var(--heading-font); letter-spacing: -.075em; }
-.years span { max-width: 18ch; font-size: clamp(22px, 3vw, 40px); }
-.portrait { aspect-ratio: 1.08; }
+.years span { max-width: 18ch; font-size: clamp(15px, 1.5vw, 20px); line-height: 1.35; font-weight: 650; }
+.portrait { grid-area: portrait; aspect-ratio: auto; min-height: 265px; border-radius: 4px 0 0 4px; box-shadow: none; }
 .portrait img { object-position: center 26%; }
 .assessment {
   display: grid;
   grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
   align-items: center;
   gap: clamp(12px, 3vw, 42px);
-  padding: clamp(14px, 2.4vw, 30px);
+  padding: clamp(14px, 2.4vw, 30px) 0;
 }
 .assessmentPhoto { aspect-ratio: 19 / 20; }
 .assessmentPhoto img { object-position: center 36%; }
-.programmeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.programmeGrid article:last-child { background: var(--polish-wash); }
-@media (max-width: 1050px) {
-  .serviceGrid .serviceConsultancy { grid-template-columns: minmax(0, 1fr); padding-right: clamp(18px, 2.6vw, 34px); }
-  .servicePhoto { aspect-ratio: 2.6; }
+.programmeGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.programmeGrid article:first-child { padding-inline: 0; }
+.programmeGrid article:last-child { background: var(--lilac-soft); }
+@media (max-width: 1000px) {
+  .serviceGrid { align-items: start; }
+  .serviceGrid .serviceConsultancy { grid-template-columns: minmax(0, 1fr); }
+  .servicePhoto { aspect-ratio: 2.3; }
+  .credibility { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); grid-template-areas: "portrait intro" "portrait metric" "bio bio"; }
+  .portrait { min-height: 0; }
 }
 @media (max-width: 760px) {
   .feature, .serviceGrid { grid-template-columns: minmax(0, 1fr); }
-  .heroPhoto { aspect-ratio: 1.6; }
-  .credibility { grid-template-columns: minmax(0, 1fr) 150px; }
+  .heroCopy { grid-area: auto; box-shadow: none; border-radius: 6px 6px 0 0; }
+  .heroPhoto { grid-area: auto; aspect-ratio: 1.58; margin-block: 0; border-radius: 0 0 6px 6px; }
+  .serviceGrid .serviceConsultancy { padding-inline: 0; }
 }
-@media (max-width: 560px) {
-  .subjects, .programmeGrid { grid-template-columns: minmax(0, 1fr); }
-  .credibility { grid-template-columns: minmax(0, 1fr) 90px; }
-  .credibility > div:first-child { display: contents; }
-  .years { grid-area: 1 / 1; margin: 0; }
-  .portrait { grid-area: 1 / 2; aspect-ratio: 4 / 5; }
-  .bio { grid-area: 2 / 1 / auto / -1; }
-  .assessment { grid-template-columns: minmax(0, 1fr); }
-  .assessmentPhoto { grid-row: 2; width: min(100%, 190px); }
+@media (max-width: 620px) {
+  .trainingPanel, .programmeGrid { grid-template-columns: minmax(0, 1fr); }
+  .trainingPanel > a { grid-column: 1; }
+  .credibility { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); grid-template-areas: "intro intro" "portrait metric" "bio bio"; }
+  .portrait { aspect-ratio: 1; border-radius: 0; }
+  .assessment { grid-template-columns: minmax(0, 1fr) minmax(90px, 30%); }
+  .assessmentPhoto { grid-area: 1 / 2; }
+  .assessment h2 { font-size: clamp(23px, 5vw, 28px); overflow-wrap: break-word; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .serviceGrid article, .programmeGrid article { transition: box-shadow .24s ease, transform .24s ease; }
-  .serviceGrid article:hover, .programmeGrid article:hover { transform: translateY(-2px); box-shadow: var(--polish-lift); }
+  .serviceGrid article, .programmeGrid article { transition: border-color .24s ease; }
+  .serviceGrid article:hover, .programmeGrid article:hover { border-color: var(--purple); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .heroCopy { animation: hero-arrive .45s ease-out both; }

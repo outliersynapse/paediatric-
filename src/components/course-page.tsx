@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { CatalogueCourse } from "@/data/catalogue";
 import { ButtonLink, Eyebrow } from "./ui";
 import { CourseArt } from "./course-art";
@@ -60,7 +60,7 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
               <h2>Learning <em>outcomes</em></h2>
               <ul className="outcome-list">
                 {details.outcomes.map((outcome) => (
-                  <li key={outcome}><Check size={19} aria-hidden="true" />{outcome}</li>
+                  <li key={outcome}>{outcome}</li>
                 ))}
               </ul>
             </section>

@@ -44,7 +44,7 @@ try {
           "Clinical Training",
           "Healthcare Consultancy",
           "Explore Our Training",
-          "28+ years in nursing and clinical leadership",
+          "Caroline McKnight",
           "Clinical Competency Assessments",
           "Train-the-Trainer Enquiries",
           "Bespoke Training",
@@ -99,7 +99,7 @@ try {
     }
 
     await page.goto(base);
-    const tabletMenu = width <= 1100;
+    const tabletMenu = await page.getByRole("button", { name: "Open navigation" }).isVisible();
     if (tabletMenu) await page.getByRole("button", { name: "Open navigation" }).click();
     const disclosure = page.getByRole("button", { name: "Training Courses options" });
     await disclosure.click();

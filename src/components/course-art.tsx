@@ -1,8 +1,3 @@
-import {
-  Accessibility, AirVent, ArrowRightLeft, BookOpen, ClipboardList,
-  Droplets, HeartPulse, MessageCircle, MessageSquareWarning, ScanHeart,
-  Scale, ShieldCheck, ShieldPlus, Stethoscope, Thermometer, Wind,
-} from "lucide-react";
 import Image from "next/image";
 import styles from "./catalogue.module.css";
 
@@ -26,25 +21,6 @@ const originalArt: Record<string, string> = {
   "record-keeping-training": "Illustration of a clipboard and written record",
 };
 
-const icons = {
-  "tracheostomy-care-training": Stethoscope,
-  "oxygen-safety-training": Wind,
-  "suction-training": Droplets,
-  "cpap-bipap-training": AirVent,
-  "paediatric-basic-life-support": HeartPulse,
-  "autism-awareness-training": Accessibility,
-  "sepsis-awareness-training": Thermometer,
-  "communication-training": MessageCircle,
-  "duty-of-candour-training": MessageSquareWarning,
-  "equality-diversity-inclusion": Scale,
-  "mental-capacity-training": BookOpen,
-  "transition-to-adult-services": ArrowRightLeft,
-  "professional-boundaries-training": ScanHeart,
-  "record-keeping-training": ClipboardList,
-  "safeguarding-children-level-2": ShieldCheck,
-  "safeguarding-children-level-3": ShieldPlus,
-};
-
 export function CourseArt({ slug, decorative = false }: { slug: string; decorative?: boolean }) {
   const originalAlt = originalArt[slug];
   if (originalAlt) {
@@ -54,7 +30,7 @@ export function CourseArt({ slug, decorative = false }: { slug: string; decorati
           src={`/assets/original/courses/${slug}.webp`}
           alt={decorative ? "" : originalAlt}
           fill
-          sizes="(max-width: 520px) 92vw, (max-width: 960px) 45vw, 34vw"
+          sizes={decorative ? "(max-width: 620px) 80px, 128px" : "(max-width: 767px) 90vw, 400px"}
           className={styles.originalArt}
         />
       </div>
@@ -71,10 +47,5 @@ export function CourseArt({ slug, decorative = false }: { slug: string; decorati
     );
   }
 
-  const Icon = icons[slug as keyof typeof icons] ?? BookOpen;
-  return (
-    <div className={styles.art} aria-hidden="true">
-      <span><Icon size={44} strokeWidth={1.35} /></span>
-    </div>
-  );
+  return null;
 }

@@ -1,12 +1,7 @@
 import Image from "next/image";
 import {
   ArrowRight,
-  Award,
-  BadgeCheck,
-  Heart,
   Mail,
-  ShieldCheck,
-  Stethoscope,
 } from "lucide-react";
 import {
   biography,
@@ -18,7 +13,6 @@ import { ContactForm } from "./contact-form";
 import { GoogleReviewCarousel } from "./google-review-carousel";
 
 export function ValuesSection() {
-  const icons = [Award, ShieldCheck, Heart];
   return (
     <section className="section values-section">
       <div className="container">
@@ -29,16 +23,12 @@ export function ValuesSection() {
           </h2>
         </div>
         <div className="values-grid">
-          {values.map((value, i) => {
-            const Icon = icons[i];
-            return (
-              <article key={value.title}>
-                <Icon size={32} strokeWidth={1.2} aria-hidden="true" />
-                <h3>{value.title}</h3>
-                <p>{value.description}</p>
-              </article>
-            );
-          })}
+          {values.map(value => (
+            <article key={value.title}>
+              <h3>{value.title}</h3>
+              <p>{value.description}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -72,7 +62,6 @@ export function CarolineProfile() {
             {biography.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
           <div className="profile-credential">
-            <BadgeCheck size={23} strokeWidth={1.5} aria-hidden="true" />
             <span>Individually C-CAF accredited care consultant</span>
           </div>
         </div>
@@ -119,7 +108,6 @@ export function ContactSection({ dedicated = false }: { dedicated?: boolean }) {
             <ArrowRight size={17} aria-hidden="true" />
           </a>
           <div className="contact-aside">
-            <Stethoscope size={31} strokeWidth={1.2} aria-hidden="true" />
             <p>
               Face-to-face, online and out-of-hours training.
               <br />
