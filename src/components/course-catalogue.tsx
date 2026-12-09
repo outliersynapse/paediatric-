@@ -36,12 +36,13 @@ export function CourseCatalogue({ courses }: { courses: CatalogueCourse[] }) {
         <p role="status">{results.length} {results.length === 1 ? "course" : "courses"}</p>
       </div>
       <div id="course-results" className={styles.grid}>
-        {results.map(({ title, slug, href }) => (
+        {results.map(({ title, slug, href, details }) => (
           <article className={styles.card} key={slug}>
             <Link href={href} className={styles.cardLink}>
               <CourseArt slug={slug} decorative />
               <div className={styles.cardBody}>
                 <h2>{title}</h2>
+                <p>{details.overview}</p>
                 <span className={styles.cardAction}>View course <ArrowRight size={17} aria-hidden="true" /></span>
               </div>
             </Link>

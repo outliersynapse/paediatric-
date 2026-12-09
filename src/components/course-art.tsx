@@ -14,6 +14,18 @@ const equipmentArt = {
   "asthma-awareness": "Illustration of a metered-dose inhaler",
 };
 
+const originalArt: Record<string, string> = {
+  "tracheostomy-care-training": "Illustration of tracheostomy and breathing equipment",
+  "oxygen-safety-training": "Illustration of an oxygen cylinder",
+  "suction-training": "Illustration of a portable suction unit with tubing",
+  "paediatric-basic-life-support": "Illustration of responders practising paediatric first aid",
+  "communication-training": "Illustration of two people talking face to face",
+  "duty-of-candour-training": "Illustration of a handshake",
+  "mental-capacity-training": "Illustration of a head in profile with abstract shapes",
+  "professional-boundaries-training": "Illustration of two healthcare professionals talking",
+  "record-keeping-training": "Illustration of a clipboard and written record",
+};
+
 const icons = {
   "tracheostomy-care-training": Stethoscope,
   "oxygen-safety-training": Wind,
@@ -34,6 +46,21 @@ const icons = {
 };
 
 export function CourseArt({ slug, decorative = false }: { slug: string; decorative?: boolean }) {
+  const originalAlt = originalArt[slug];
+  if (originalAlt) {
+    return (
+      <div className={styles.art}>
+        <Image
+          src={`/assets/original/courses/${slug}.webp`}
+          alt={decorative ? "" : originalAlt}
+          fill
+          sizes="(max-width: 520px) 92vw, (max-width: 960px) 45vw, 34vw"
+          className={styles.originalArt}
+        />
+      </div>
+    );
+  }
+
   const alt = equipmentArt[slug as keyof typeof equipmentArt];
   if (alt) {
     return (

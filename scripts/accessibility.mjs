@@ -15,6 +15,8 @@ try {
       "/",
       "/training",
       "/about-us",
+      "/clinical-consultancy",
+      "/contact",
       "/medication-management",
       "/training/anaphylaxis",
     ]) {

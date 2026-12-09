@@ -58,6 +58,23 @@ export const consultancyServices = [
   "Complex care service development & risk management",
   "Interim clinical management & workforce planning frameworks",
 ];
+export const supportAudiences = [
+  { title: "Healthcare services", description: "NHS and independent providers, including community healthcare teams, with support for training, governance, audit and service improvement." },
+  { title: "Schools and colleges", description: "Healthcare training, individual healthcare planning and clinical risk assessments for education teams." },
+  { title: "Special educational needs settings", description: "Complex care training, competency assessment and support with clinical policies and governance." },
+  { title: "Local authorities", description: "Training, safeguarding, quality assurance and consultancy for commissioned children’s and adults’ services." },
+  { title: "Care providers", description: "Clinical training and regulatory support for residential services, children’s homes and other providers." },
+  { title: "Charities and third-sector organisations", description: "Tailored training, clinical governance, risk management and service development." },
+  { title: "Foster carers and fostering agencies", description: "Specialist training, healthcare planning, risk assessments and professional advice." },
+  { title: "Community and support organisations", description: "Clinical training and competency assessments for community teams and personal assistants, alongside care planning and governance advice." },
+];
+
+export const trainingAreas = [
+  { title: "Complex care and clinical procedures", courses: ["enteral-feeding", "tracheostomy-care-training", "suction-training", "cpap-bipap-training", "oxygen-safety-training"] },
+  { title: "Medication safety and emergency response", courses: ["medication-management", "anaphylaxis", "epilepsy-awareness", "asthma-awareness", "paediatric-basic-life-support", "sepsis-awareness-training"] },
+  { title: "Safeguarding and professional practice", courses: ["safeguarding-children-level-2", "safeguarding-children-level-3", "duty-of-candour-training", "professional-boundaries-training", "record-keeping-training"] },
+  { title: "Communication, inclusion and transitions", courses: ["autism-awareness-training", "communication-training", "equality-diversity-inclusion", "mental-capacity-training", "transition-to-adult-services"] },
+];
 export const values = [
   {
     title: "Clinical Excellence",

@@ -1,0 +1,63 @@
+.hero { padding-block: var(--section-space); background: var(--lilac); }
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 64px);
+}
+.heroCopy h1 { max-width: 14ch; color: var(--purple-dark); }
+.heroCopy > p:not(:global(.eyebrow)) { max-width: 44ch; margin-top: 16px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.photo { position: relative; aspect-ratio: 1.38; overflow: hidden; border-radius: 14px; background: var(--lilac); }
+.photo img { object-fit: cover; }
+.heroPhoto { aspect-ratio: 1.53; }
+.heroPhoto img { object-position: center 45%; }
+.trainingPhoto { aspect-ratio: 1.28; }
+.trainingPhoto img { object-position: center 43%; }
+.credibility { padding-block: clamp(22px, 3.1vw, 44px); background: var(--purple-dark); color: white; }
+.credibilityGrid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(14px, 3vw, 42px); align-items: center; }
+.credibility :is(p, a) { color: white; }
+.credibility a { margin-top: 7px; }
+.credibility a:focus-visible, .consultancy a:focus-visible { outline-color: white; }
+.years { display: flex; align-items: center; gap: 13px; line-height: 1.25; }
+.years strong { color: var(--lilac-accent); font: 800 clamp(49px, 7vw, 88px)/1 var(--heading-font); letter-spacing: -.075em; }
+.years span { max-width: 18ch; font-weight: 650; }
+.training { background: #fff; }
+.intro { margin: 12px 0 17px; max-width: 59ch; }
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 26px;
+  margin-top: 28px;
+  padding-top: 21px;
+  border-top: 1px solid var(--line);
+}
+.subjects h3 { font-size: clamp(17px, 1.55vw, 22px); color: var(--purple-dark); margin-bottom: 9px; }
+.subjects ul { display: grid; gap: 4px; }
+.subjects a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.subjects a:hover { color: var(--purple); text-decoration-color: currentColor; }
+.subjects svg { display: inline; vertical-align: -.08em; color: var(--purple); }
+.consultancy { background: var(--purple); color: #fff; }
+.consultancy :is(p, :global(.eyebrow)) { color: #fff; }
+.consultancy :global(.eyebrow) { color: var(--lilac-accent); }
+.remit { display: grid; gap: 7px; margin: 0 0 19px; padding-left: 22px; list-style: disc; }
+.remit li::marker { color: var(--lilac-accent); }
+.support { background: var(--lilac); }
+.audiences { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 15px; border-top: 1px solid var(--line); }
+.audiences li { padding-block: 9px; border-bottom: 1px solid var(--line); font-weight: 600; }
+.founder { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 630px); align-items: center; justify-content: center; gap: clamp(20px, 6vw, 80px); }
+.portrait { aspect-ratio: .93; }
+.portrait img { object-position: center 29%; }
+@media (max-width: 1000px) {
+  .subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .feature, .founder, .credibilityGrid { grid-template-columns: minmax(0, 1fr); }
+  .heroPhoto { aspect-ratio: 1.6; }
+  .trainingPhoto { aspect-ratio: 1.48; }
+  .consultancy .photo { grid-row: 2; }
+  .portrait { width: min(76%, 320px); }
+}
+@media (max-width: 420px) {
+  .subjects { grid-template-columns: minmax(0, 1fr); }
+}

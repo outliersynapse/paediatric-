@@ -3,19 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, GraduationCap, Mail, Menu, Pill, ShieldCheck, Users, X } from "lucide-react";
-import { courses, navigation } from "@/data/content";
+import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Mail, Menu, ShieldCheck, Users, X } from "lucide-react";
+import { navigation } from "@/data/content";
 import styles from "./header.module.css";
 
 const panels = {
   "/training": [
     { label: "Clinical Training Courses", description: "Explore the full training catalogue.", href: "/training", icon: BookOpen },
-    ...courses.map(course => ({
-      label: course.title,
-      description: course.slug === "medication-management" ? "Course overview and practical learning." : "View course preview.",
-      href: course.slug === "medication-management" ? "/medication-management" : `/training/${course.slug}`,
-      icon: course.slug === "medication-management" ? Pill : GraduationCap,
-    })),
+    { label: "Bespoke training", description: "Tailored programmes and flexible scheduling.", href: "/training#bespoke-training", icon: Users },
+    { label: "Training enquiries", description: "Discuss practical training and competency assessment.", href: "/contact", icon: Mail },
   ],
   "/clinical-consultancy": [
     { label: "Clinical Consultancy", description: "Clinical governance, audits and CQC preparation.", href: "/clinical-consultancy", icon: ClipboardCheck },
@@ -39,7 +35,7 @@ export function Header() {
     const outside = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) close();
     };
-    const media = window.matchMedia("(min-width: 981px)");
+    const media = window.matchMedia("(min-width: 1101px)");
     document.addEventListener("pointerdown", outside);
     media.addEventListener("change", close);
     window.addEventListener("popstate", close);
@@ -59,11 +55,11 @@ export function Header() {
           setActive("");
         } else if (open) { toggle.current?.focus(); close(); }
       }}>
-      <div className={styles.pill}>
-        <Link href="/" aria-label="Paediatric Training Solutions — Home" onClick={close}>
+      <div className={`container ${styles.bar}`}>
+        <Link className={styles.brand} href="/" aria-label="Paediatric Training Solutions — Home" onClick={close}>
           <Image src="/assets/home-0.webp" width={1906} height={825} alt="Paediatric Training Solutions Ltd" sizes="132px" priority className={styles.logo}/>
         </Link>
-        <nav ref={nav} id={open ? "mobile-nav" : "main-nav"} className={styles.nav} data-open={open} aria-label={open ? "Mobile navigation" : "Main navigation"}>
+        <nav ref={nav} id="main-nav" className={styles.nav} data-open={open} aria-label={open ? "Mobile navigation" : "Main navigation"}>
           {navigation.map(({label, href}, i) => {
             const links = panels[href as keyof typeof panels];
             const expanded = active === href;
@@ -84,7 +80,7 @@ export function Header() {
           })}
         </nav>
         <Link href="/contact" className={styles.cta} onClick={close}>Book Training <ArrowRight size={15}/></Link>
-        <button type="button" className={styles.toggle} ref={toggle} aria-controls={open ? "mobile-nav" : "main-nav"} aria-expanded={open} aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => {setOpen(!open); setActive("");}}>{open ? <X size={20}/> : <Menu size={20}/>}</button>
+        <button type="button" className={styles.toggle} ref={toggle} aria-controls="main-nav" aria-expanded={open} aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => {setOpen(!open); setActive("");}}>{open ? <X size={21}/> : <Menu size={21}/>}</button>
       </div>
     </header>
   );

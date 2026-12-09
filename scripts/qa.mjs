@@ -78,7 +78,7 @@ try {
     .getByRole("link", { name: "Training Courses", exact: true })
     .click();
   await page.waitForURL("**/training");
-  assert.equal(await page.locator("#mobile-nav").count(), 0);
+  assert.equal(await page.getByRole("navigation", { name: "Mobile navigation" }).count(), 0);
   results.push(
     "Mobile menu: opens, Escape closes and restores focus, course navigation closes menu.",
   );

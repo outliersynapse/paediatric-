@@ -5,13 +5,20 @@ import { email, navigation } from "@/data/content";
 import { FooterArt } from "./footer-art";
 import styles from "./footer.module.css";
 
+const providerBadges = [
+  { file: "htn-quality", label: "Healthcare Trainers Network — Quality Assured Provider" },
+  { file: "cpd-assessed", label: "CPD Assessed — Accredited Provider" },
+  { file: "htn-ethical", label: "Healthcare Trainers Network — Ethical Training Provider" },
+  { file: "aoht", label: "Association of Healthcare Trainers — Member" },
+];
+
 export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className="container">
         <div className={styles.enquiry}>
           <div className={styles.enquiryCopy}>
-            <h2>Let’s talk about<br />your <em>training needs.</em></h2>
+            <h2>Discuss your training or consultancy needs</h2>
             <Link href="/contact" className={styles.enquiryLink}>
               Make an enquiry <ArrowRight size={18} aria-hidden="true" />
             </Link>
@@ -58,9 +65,15 @@ export function Footer() {
           </p>
         </div>
       </div>
+      <div className={`container ${styles.providerBadges}`} role="group" aria-label="Provider accreditation and membership badges">
+        {providerBadges.map(({ file, label }) => (
+          <Image key={file} src={`/assets/original/credentials/${file}.webp`} width={108} height={66} alt={label} />
+        ))}
+      </div>
       <div className={`container ${styles.bottom}`}>
         <p>© 2026 Paediatric Training Solutions Ltd. All rights reserved.</p>
-        <p>Phase 1 · Private review prototype</p>
+        <Link href="/#google-reviews-privacy">Google Reviews Privacy & Terms</Link>
+        <p>Private review prototype</p>
       </div>
     </footer>
   );

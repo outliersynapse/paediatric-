@@ -147,7 +147,7 @@ export function GoogleReviewCarousel() {
           )}
         </>
       )}
-      <details className="review-policy">
+      <details id="google-reviews-privacy" className="review-policy">
         <summary>Google reviews privacy and terms</summary>
         <p>When you view this section, our server requests public reviews from Google Maps. Reviewer photos load directly from Google, and links to reviews and profiles open Google Maps. The <a href="https://policies.google.com/privacy">Google Privacy Policy</a> applies to those Google services.</p>
         <p>Use of the Google Maps features in this section is subject to the <a href="https://www.google.com/intl/en_uk/help/terms_maps/">Google Maps Additional Terms of Service</a> and <a href="https://policies.google.com/terms">Google Terms of Service</a>.</p>

@@ -11,10 +11,13 @@ export const courseDetails: Record<string, CourseDetails> = {
   "anaphylaxis": {
     overview: "Recognising and responding to allergic reactions and anaphylaxis in children and young people, including emergency care and adrenaline auto-injectors within agreed healthcare plans and policies.",
     outcomes: [
-      "Identify triggers and distinguish mild, moderate and severe reactions.",
-      "Recognise anaphylaxis and describe an appropriate emergency response.",
-      "Practise safe auto-injector use.",
-      "Monitor the child after treatment and follow their plan.",
+      "Identify causes and common triggers of anaphylaxis.",
+      "Recognise allergic reactions and the signs of anaphylaxis.",
+      "Distinguish mild, moderate and severe reactions.",
+      "Practise safe use of adrenaline auto-injectors.",
+      "Describe an appropriate emergency response.",
+      "Monitor and support a child following an emergency intervention.",
+      "Work within organisational policies and individual healthcare plans.",
     ],
     topics: [
       "Allergy triggers and severity",
@@ -29,12 +32,14 @@ export const courseDetails: Record<string, CourseDetails> = {
   "epilepsy-awareness": {
     overview: "Explore seizure presentation, first aid and prescribed rescue medication, including buccal midazolam, for children and young people. The awareness course emphasises individual epilepsy plans, local procedures and role boundaries.",
     outcomes: [
-      "Recognise common and individual seizure presentations.",
-      "Describe safe first aid and actions that can cause harm.",
-      "Support a child before, during and after a seizure.",
-      "Time and document seizures and recovery.",
-      "Follow the child’s plan and recognise when to escalate.",
-      "Explain rescue medication and limits of awareness training.",
+      "Recognise common seizure presentations and individual differences.",
+      "Describe first-aid principles and recognise potentially harmful actions.",
+      "Explain how to support safety before, during and after a seizure.",
+      "Time seizures and record observations, including recovery.",
+      "Follow the person’s epilepsy care plan and emergency instructions.",
+      "Explain the purpose and boundaries of buccal midazolam and other prescribed rescue medicines.",
+      "Recognise when to escalate as an emergency.",
+      "Understand the training, authorisation and competency assessment required for practical administration.",
     ],
     topics: [
       "Epilepsy, seizure types and triggers",
@@ -70,10 +75,12 @@ export const courseDetails: Record<string, CourseDetails> = {
   "medication-management": {
     overview: "Nurse-led training in supporting children and young people with prescribed medicines across healthcare, education and social care. It covers prescriptions, consent, safe preparation and administration, documentation and recognising adverse reactions within individual care plans.",
     outcomes: [
-      "Follow prescriptions and individual plans and carry out medicine checks.",
+      "Follow prescriptions and individual care plans.",
+      "Complete the relevant checks for medicines.",
       "Store and record medicines safely.",
-      "Recognise refusals, omissions, errors and potential adverse effects.",
-      "Escalate concerns and explain MHRA Yellow Card reporting.",
+      "Recognise refusals, errors and possible adverse effects.",
+      "Raise concerns through the appropriate channels.",
+      "Understand the Yellow Card reporting process for suspected adverse drug reactions.",
     ],
     topics: [
       "Medicines checks and safety",
@@ -90,12 +97,14 @@ export const courseDetails: Record<string, CourseDetails> = {
   "asthma-awareness": {
     overview: "Nurse-led awareness of paediatric asthma, triggers, prescribed inhalers and spacers, early signs of deterioration and the child’s asthma plan. The session can be tailored to the equipment and care setting.",
     outcomes: [
-      "Recognise asthma symptoms, triggers and worsening asthma.",
+      "Recognise common symptoms and triggers of asthma.",
+      "Identify signs that asthma is worsening or may be an emergency.",
       "Distinguish reliever and preventer medicines.",
-      "Explain the role of inhalers and spacers.",
-      "Follow an asthma plan and local procedure.",
-      "Communicate concerns and recognise when urgent help is needed.",
-      "Explain why administration requires appropriate training, assessment and authorisation.",
+      "Explain the purpose of the inhalers and spacers listed in the child’s plan.",
+      "Follow the individual asthma action plan and local procedure.",
+      "Communicate concerns clearly to families, colleagues or senior staff.",
+      "Recognise when to seek urgent medical help.",
+      "Explain the training, assessment and authorisation required for practical administration.",
     ],
     topics: [
       "Asthma in children and young people",
@@ -131,11 +140,12 @@ export const courseDetails: Record<string, CourseDetails> = {
   "oxygen-safety-training": {
     overview: "Awareness of prescribed oxygen therapy for children and young people. The course covers equipment, safe handling and storage, fire prevention and recognising deterioration within the child’s oxygen prescription and plan.",
     outcomes: [
-      "Explain the need to follow the prescribed oxygen plan.",
-      "Identify equipment and safety checks.",
-      "Recognise why oxygen increases combustion risk.",
-      "Describe safe storage and handling.",
-      "Recognise and escalate concerns.",
+      "Explain why the individual prescription and oxygen plan must be followed.",
+      "Identify common oxygen equipment and safety checks.",
+      "Understand that oxygen supports combustion.",
+      "Recognise and reduce fire and ignition risks.",
+      "Explain safe oxygen storage and handling.",
+      "Recognise concerns and escalate them promptly.",
     ],
     topics: [
       "Oxygen therapy and equipment",
@@ -173,11 +183,12 @@ export const courseDetails: Record<string, CourseDetails> = {
     overview: "A registered children’s nurse leads training in supporting children who use non-invasive ventilation. It combines clinical knowledge and equipment demonstrations tailored to the care plan, equipment and service needs.",
     outcomes: [
       "Explain the purpose of BiPAP and CPAP.",
-      "Identify equipment and interfaces.",
-      "Support mask fit and skin observation within the plan.",
-      "Describe routine monitoring and safety checks.",
-      "Recognise alarms, intolerance and distress.",
-      "Know when to contact the specialist team and follow local policy.",
+      "Identify the main equipment parts and interfaces.",
+      "Support mask fitting and observe skin integrity within the care plan.",
+      "Carry out routine monitoring and safety checks within role.",
+      "Recognise alarms, possible equipment issues, intolerance and signs of respiratory distress.",
+      "Know when and how to contact the child’s specialist team.",
+      "Follow the written plan, local policies and professional responsibilities.",
     ],
     topics: [
       "Non-invasive ventilation and prescribed settings",
@@ -195,11 +206,14 @@ export const courseDetails: Record<string, CourseDetails> = {
   "paediatric-basic-life-support": {
     overview: "Nurse-led training in recognising and responding to unresponsiveness, abnormal breathing and choking in infants and children. It covers emergency communication, age-appropriate CPR principles and AED awareness within local procedures and the learner’s role.",
     outcomes: [
-      "Recognise unresponsiveness or abnormal breathing and summon help.",
-      "Explain airway and breathing assessment principles.",
-      "Describe rescue breaths and compressions within age-appropriate CPR.",
-      "Explain AED awareness and choking response principles.",
-      "Follow emergency, safeguarding and reporting procedures.",
+      "Recognise when an infant or child may be unresponsive or breathing abnormally.",
+      "Understand how to make the situation safe and summon appropriate help.",
+      "Describe the principles of airway opening and breathing assessment.",
+      "Explain the role of initial rescue breaths and chest compressions in paediatric resuscitation.",
+      "Distinguish CPR principles for infants and children.",
+      "Explain when an AED may be used and the importance of following its prompts and local procedures.",
+      "Recognise choking as an emergency and understand age-appropriate response principles.",
+      "Follow local emergency, safeguarding and incident-reporting procedures.",
     ],
     topics: [
       "Emergency assessment",
@@ -215,11 +229,14 @@ export const courseDetails: Record<string, CourseDetails> = {
   "autism-awareness-training": {
     overview: "Theory-based awareness of autism and neurodiversity, including communication, sensory experiences, emotional regulation and strengths-based support for children and young people across health, education and social care.",
     outcomes: [
-      "Explain autism and neurodiversity.",
-      "Recognise individual strengths and communication differences.",
-      "Identify sensory needs and supportive adjustments.",
-      "Recognise distress and consider behaviour as communication.",
-      "Work with autistic people, families and practitioners.",
+      "Describe autism and the principles of neurodiversity.",
+      "Recognise individual strengths, preferences and support needs.",
+      "Understand differences in communication and interaction.",
+      "Identify sensory differences and adjustments that can help.",
+      "Identify distress and ways to support emotional regulation.",
+      "Consider what behaviour may communicate.",
+      "Use person-centred approaches and reasonable adjustments.",
+      "Work in partnership with autistic people, families and professionals.",
     ],
     topics: [
       "Autism and neurodiversity",
@@ -236,11 +253,13 @@ export const courseDetails: Record<string, CourseDetails> = {
   "sepsis-awareness-training": {
     overview: "Nurse-led awareness of possible sepsis and serious illness in children and young people. The focus is noticing deterioration, structured communication and urgent escalation within role boundaries and local procedures.",
     outcomes: [
-      "Recognise possible signs of sepsis and changes from baseline.",
+      "Recognise possible sepsis and other serious illness in children and young people.",
       "Identify concerning changes in appearance, behaviour, breathing, circulation, temperature or urine output.",
-      "Communicate concerns using structured handover.",
-      "Recognise when urgent review or emergency help may be needed.",
-      "Follow observation, escalation, safeguarding and reporting procedures without independently diagnosing or changing treatment.",
+      "Explain why deterioration requires prompt communication and escalation.",
+      "Hand over concerns clearly using structured communication.",
+      "Follow local observation, escalation, safeguarding and incident-reporting procedures.",
+      "Recognise when emergency response or urgent clinical review may be needed.",
+      "Understand role boundaries, including the limits on diagnosis and independently changing treatment.",
     ],
     topics: [
       "Paediatric sepsis and serious illness",
@@ -278,11 +297,14 @@ export const courseDetails: Record<string, CourseDetails> = {
   "duty-of-candour-training": {
     overview: "Nurse-led theory training on openness when care goes wrong. The course distinguishes statutory and professional responsibilities and connects incident recognition, communication, apologies and documentation with governance and learning.",
     outcomes: [
-      "Explain the purpose and distinguish statutory and professional duties.",
-      "Recognise relevant duties and potential notification thresholds.",
-      "Describe open and compassionate communication and appropriate apologies.",
-      "Explain documentation, escalation and support for people affected.",
-      "Connect incident investigation to organisational learning.",
+      "Explain what the Duty of Candour is for.",
+      "Distinguish statutory duties from professional duties.",
+      "Identify the relevant regulatory and professional requirements.",
+      "Recognise incidents that may require statutory notification and disclosure.",
+      "Communicate openly, honestly and compassionately.",
+      "Understand how apologies, documentation and escalation support compliance.",
+      "Recognise the support needs of patients, families and staff after incidents.",
+      "Explain how investigating and learning from incidents can improve safety.",
     ],
     topics: [
       "Openness and accountability",
@@ -319,10 +341,11 @@ export const courseDetails: Record<string, CourseDetails> = {
   "mental-capacity-training": {
     overview: "Theory-based introduction to capacity, consent and the Mental Capacity Act 2005 across health, education and social care. It compares frameworks for under-16s, 16–17-year-olds and adults, considering safeguarding, role boundaries and when specialist assessment or advice may be necessary.",
     outcomes: [
-      "Support people to take part in decisions.",
-      "Explain presumption of capacity and best interests.",
-      "Distinguish Gillick competence and Fraser guidance from the Mental Capacity Act framework.",
-      "Recognise age-specific considerations and the role of deprivation of liberty safeguards.",
+      "Support people to participate in decisions that affect them.",
+      "Understand the presumption of capacity and best-interests decision-making.",
+      "Distinguish Gillick competence and Fraser guidance for under-16s from the Mental Capacity Act framework.",
+      "Explain how the position differs for 16–17-year-olds and adults aged 18 and over.",
+      "Recognise the role of DoLS and the need for appropriate professional assessment.",
     ],
     topics: [
       "Mental Capacity Act principles and decision-specific assessment",
@@ -339,12 +362,14 @@ export const courseDetails: Record<string, CourseDetails> = {
   "transition-to-adult-services": {
     overview: "Theory-based training on coordinated transition from children’s to adult services. It considers health, education and social care alongside independence, relationships, education, work and community life.",
     outcomes: [
-      "Recognise the value of early planning and young people’s involvement.",
-      "Connect Preparing for Adulthood with health, education and social care.",
-      "Support independence, self-advocacy and adjustments.",
-      "Recognise consent, family involvement and information sharing.",
-      "Consider W.H.A.T. and Ready Steady Go where adopted locally.",
-      "Coordinate across children’s and adult services.",
+      "Explain why transition planning should start early and involve relevant services.",
+      "Involve the young person in decisions, goals and communication.",
+      "Connect planning across health, education, social care and Preparing for Adulthood.",
+      "Support independence, self-advocacy and reasonable adjustments.",
+      "Recognise the role of families, consent and information sharing.",
+      "Use Wellbeing and Health at Transition (W.H.A.T.) in planning discussions where adopted.",
+      "Understand Ready Steady Go as a planning tool where used locally.",
+      "Help coordinate support between children’s and adult services.",
     ],
     topics: [
       "Preparing for Adulthood",
@@ -359,11 +384,14 @@ export const courseDetails: Record<string, CourseDetails> = {
   "professional-boundaries-training": {
     overview: "Nurse-led theory training about appropriate professional relationships in health, education and social care, including safeguarding, power imbalances, confidentiality, digital conduct and escalation.",
     outcomes: [
-      "Explain why boundaries matter and recognise inappropriate relationships.",
-      "Recognise power imbalances and safeguarding risks.",
-      "Identify problems involving gifts, personal relationships and conflicts of interest.",
-      "Apply standards to social media and home or community work.",
-      "Recognise crossings and use reporting, supervision and reflection.",
+      "Explain why professional boundaries support safe care.",
+      "Recognise appropriate and inappropriate professional relationships.",
+      "Understand power imbalances, vulnerability and safeguarding risks.",
+      "Identify boundary issues involving gifts, personal relationships and conflicts of interest.",
+      "Apply professional standards to social media and other digital communication.",
+      "Maintain boundaries in homes and community settings.",
+      "Recognise boundary crossings and understand how to report and escalate concerns.",
+      "Use reflection, supervision and organisational guidance to support professional practice.",
     ],
     topics: [
       "Accountability and safeguarding",
@@ -378,12 +406,16 @@ export const courseDetails: Record<string, CourseDetails> = {
   "record-keeping-training": {
     overview: "Nurse-led training in accurate, timely and person-centred documentation. It covers accountability, safeguarding, confidentiality and information governance in health, education and social care, and the role of records in coordination and continuity.",
     outcomes: [
-      "Explain documentation responsibilities.",
-      "Distinguish fact, opinion and assumptions.",
-      "Record care, observations and changes objectively and promptly.",
-      "Explain confidentiality, data protection and appropriate sharing.",
-      "Recognise procedures for corrections, medicines records, incident reporting and safeguarding escalation.",
-      "Explain how records support governance and continuity.",
+      "Explain why accurate, timely records matter.",
+      "Recognise legal, professional and organisational duties around documentation.",
+      "Distinguish observations and professional opinions from assumptions.",
+      "Produce clear, objective records at the time of care.",
+      "Document interventions, observations and changes in condition.",
+      "Understand confidentiality, data protection and information-sharing requirements.",
+      "Recognise how to correct documentation errors appropriately.",
+      "Explain the importance of accurate medicine and clinical care records.",
+      "Record incidents, safeguarding concerns and escalation appropriately.",
+      "Recognise how documentation supports governance, accountability and continuity of care.",
     ],
     topics: [
       "Professional documentation and regulatory duties",
@@ -399,12 +431,14 @@ export const courseDetails: Record<string, CourseDetails> = {
   "safeguarding-children-level-2": {
     overview: "Nurse-led theory training in recognising abuse, neglect and exploitation, responding to disclosures and reporting concerns. It considers professional curiosity and child-centred practice, including disability, additional needs and complex health conditions.",
     outcomes: [
-      "Explain child-centred responsibilities and recognise indicators of harm.",
-      "Identify additional vulnerabilities.",
-      "Listen to and respond to disclosures.",
-      "Recognise patterns of concern and apply professional curiosity.",
-      "Record, report and escalate appropriately.",
-      "Understand confidentiality, proportionate sharing and multi-agency arrangements.",
+      "Explain safeguarding responsibilities and child-centred practice.",
+      "Recognise indicators of abuse, neglect and exploitation.",
+      "Identify additional vulnerabilities of children with disabilities and complex health needs.",
+      "Listen to children and understand how to respond to a disclosure.",
+      "Use professional curiosity and recognise patterns of concern.",
+      "Explain how to document, report and escalate concerns promptly and accurately.",
+      "Understand proportionate information sharing, confidentiality and multi-agency working.",
+      "Apply safeguarding principles in scenarios within role and organisational procedures.",
     ],
     topics: [
       "Safeguarding responsibilities",
@@ -421,12 +455,14 @@ export const courseDetails: Record<string, CourseDetails> = {
   "safeguarding-children-level-3": {
     overview: "Advanced nurse-led theory training for professionals with significant safeguarding responsibilities. The course covers complex concerns, risk assessment, professional challenge and multi-agency working, with attention to the child’s voice and complex health needs.",
     outcomes: [
-      "Explain advanced accountability and statutory guidance.",
-      "Analyse cumulative harm and escalating risk.",
-      "Recognise vulnerabilities linked to disability and complex needs.",
-      "Use structured reasoning, professional curiosity, challenge and escalation.",
-      "Contribute to multi-agency information sharing.",
-      "Document concerns factually, use chronologies and consider advocacy.",
+      "Explain advanced safeguarding responsibilities, professional accountability and relevant statutory guidance.",
+      "Analyse complex concerns, cumulative harm and escalating patterns of risk.",
+      "Recognise additional vulnerabilities of children with disabilities and complex health needs.",
+      "Use structured professional reasoning within the boundaries of role.",
+      "Practise professional curiosity, appropriate challenge and escalation when concerns remain unresolved.",
+      "Contribute to multi-agency processes and decisions about information sharing.",
+      "Produce factual safeguarding records and use chronologies to identify patterns.",
+      "Keep the child’s wishes, communication needs, participation and advocacy central to safeguarding.",
     ],
     topics: [
       "Advanced safeguarding duties",

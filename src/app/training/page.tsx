@@ -30,7 +30,7 @@ export default function Training() {
       <section className={`section ${styles.catalogueResults}`} aria-label="Find a training course">
         <div className="container"><CourseCatalogue courses={catalogue} /></div>
       </section>
-      <section className={`section ${styles.bespoke}`}>
+      <section id="bespoke-training" className={`section ${styles.bespoke}`}>
         <div className={`container ${layout.split}`}>
           <div>
             <Eyebrow>Tailored to your workforce</Eyebrow>

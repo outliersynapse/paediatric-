@@ -22,7 +22,7 @@ export function FooterArt() {
 
   return (
     <svg ref={art} className={styles.art} viewBox="0 0 600 300" aria-hidden="true" focusable="false">
-      <path className={styles.sageForm} d="M159 202c-13-71 66-137 181-139 115-3 213 41 215 106 3 67-76 118-189 126-113 7-195-30-207-93Z" />
+      <path className={styles.lilacForm} d="M159 202c-13-71 66-137 181-139 115-3 213 41 215 106 3 67-76 118-189 126-113 7-195-30-207-93Z" />
       <path className={styles.lavenderForm} d="M193 82c43-55 151-67 239-21s120 114 69 160c-51 46-155 44-244 6S151 138 193 82Z" />
       <g className={styles.contours}>
         <path d="M9 233C129 237 113 49 285 50c146 1 152 190 311 133" />

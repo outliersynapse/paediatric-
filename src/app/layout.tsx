@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { PageScrollReset } from "@/components/page-scroll-reset";
 import { siteUrl } from "@/data/site";
 import "./globals.css";
+
+const inter = localFont({ src: "./fonts/inter.woff2", weight: "400 700", variable: "--font-inter" });
+const manrope = localFont({ src: "./fonts/manrope.woff2", weight: "400 800", variable: "--font-manrope" });
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
@@ -18,7 +22,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" className={`${inter.variable} ${manrope.variable}`}>
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content
