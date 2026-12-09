@@ -36,10 +36,10 @@ try {
       requests++;
       return route.fulfill({ json: fixture });
     });
-    await page.goto(base);
+    await page.goto(base, { waitUntil: "networkidle" });
     const section = page.locator(".testimonials-section");
     assert.equal(requests, 0, "reviews should only load on entering the viewport");
-    await section.locator("h2").scrollIntoViewIfNeeded();
+    await section.locator(".testimonial-marquee").evaluate(element => element.scrollIntoView({ behavior: "instant", block: "center" }));
     await expect(section.getByText("17 reviews", { exact: true })).toBeVisible();
     assert.equal(requests, 1);
     await expect(section.getByRole("img", { name: "Google Maps", exact: true })).toBeVisible();
@@ -93,9 +93,9 @@ try {
       await expect(page.getByRole("status")).toHaveText("Loading Google reviews…");
       await route.fulfill({ json, status });
     });
-    await page.goto(base);
+    await page.goto(base, { waitUntil: "networkidle" });
     const section = page.locator(".testimonials-section");
-    await section.locator("h2").evaluate(heading => heading.scrollIntoView({ behavior: "instant", block: "center" }));
+    await section.locator(".testimonial-marquee").evaluate(element => element.scrollIntoView({ behavior: "instant", block: "center" }));
     await expect(section.getByText(message, { exact: true })).toBeVisible();
     await expect(section.locator(".testimonial-sequence[aria-hidden]")).toHaveCount(0);
     console.log(`Verified ${name} review state`);
