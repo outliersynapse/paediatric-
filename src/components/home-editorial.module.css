@@ -1,6 +1,4 @@
-.hero {
-  background: linear-gradient(149deg, var(--paper) 22%, var(--lilac-soft) 66%, var(--paper) 100%);
-}
+.hero { border-bottom: 1px solid var(--line); }
 .feature { padding-block: clamp(23px, 2.7vw, 39px) 10px; }
 .heroIntro {
   display: grid;
@@ -59,23 +57,17 @@
 }
 
 .photo { position: relative; aspect-ratio: 1.38; overflow: hidden; border-radius: 16px; background: var(--lilac); }
-.training, .leadership, .programmes { padding-block: clamp(12px, 1.8vw, 25px); }
+.leadership { padding-block: clamp(19px, 3vw, 42px); background: var(--lilac-soft); }
+.programmes { padding-block: clamp(12px, 1.8vw, 25px); }
 .programmeGrid { display: grid; gap: clamp(10px, 1.4vw, 20px); }
-.trainingPanel, .assessment, .programmeGrid article {
-  border: 1px solid var(--line);
-  border-radius: 16px;
+.assessment, .programmeGrid article {
+  border-radius: 6px;
   background: var(--polish-surface);
   box-shadow: var(--polish-elevation);
 }
 .programmeGrid article { padding: clamp(18px, 2.6vw, 34px); }
 .programmeGrid h2 { font-size: clamp(25px, 2.7vw, 36px); }
-.programmeGrid p, .assessment p, .trainingPanel p { max-width: 55ch; margin-block: 8px 12px; }
-.trainingPanel { display: grid; gap: clamp(12px, 1.5vw, 22px); padding: clamp(16px, 2.4vw, 30px); }
-.trainingPanel p { margin-bottom: 0; }
-.trainingPanel > a { justify-self: start; }
-.subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; }
-.subjects li { padding: clamp(10px, 1.3vw, 16px) 0; border-bottom: 1px solid var(--line); }
-.subjects h3 { font-size: clamp(17px, 1.55vw, 22px); color: var(--purple-dark); }
+.programmeGrid p, .assessment p { max-width: 55ch; margin-block: 8px 12px; }
 .credibility {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr) minmax(0, .62fr);
@@ -84,19 +76,20 @@
   padding: 4px;
   border-radius: 8px;
   background: var(--purple-dark);
+  box-shadow: var(--polish-dark-elevation);
   overflow: hidden;
 }
-.credibility > div:first-child { grid-area: intro; background: var(--polish-band); padding: clamp(14px, 2.4vw, 34px); }
+.credibility > div:first-child { grid-area: intro; background: var(--polish-band); padding: clamp(14px, 2.4vw, 34px); box-shadow: inset 0 1px 0 #ffffff35; }
 .credibility > div:first-child,
 .years {
   color: white;
 }
 .credibility :global(.eyebrow), .role { color: var(--lilac-accent); }
 .role { margin-top: 8px; }
-.bio { grid-area: bio; padding: clamp(14px, 2.4vw, 32px); background: var(--paper); }
+.bio { grid-area: bio; padding: clamp(14px, 2.4vw, 32px); background: var(--polish-surface); }
 .bio p { max-width: 66ch; }
 .credibility a { margin-top: 7px; }
-.years { grid-area: metric; display: grid; align-content: center; gap: 5px; padding: clamp(12px, 2vw, 26px); background: var(--purple); }
+.years { grid-area: metric; display: grid; align-content: center; gap: 5px; padding: clamp(12px, 2vw, 26px); background: linear-gradient(170deg, var(--purple), var(--purple-dark)); }
 .years strong { color: var(--lilac-accent); font: 800 clamp(49px, 7vw, 88px)/1 var(--heading-font); letter-spacing: -.075em; }
 .years span { max-width: 18ch; font-size: clamp(15px, 1.5vw, 20px); line-height: 1.35; font-weight: 650; }
 .portrait { grid-area: portrait; aspect-ratio: auto; min-height: 265px; border-radius: 4px 0 0 4px; box-shadow: none; }
@@ -108,10 +101,12 @@
   gap: clamp(12px, 3vw, 42px);
   padding: clamp(14px, 2.4vw, 30px);
 }
-.programmeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.programmeGrid { grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr); }
+.programmeGrid article:first-child { background: var(--lilac-soft); }
+.programmeGrid article:last-child { border-top: 2px solid var(--line); }
 .programmeGrid article:last-child { background: var(--polish-wash); }
 @media (max-width: 560px) {
-  .subjects, .programmeGrid { grid-template-columns: minmax(0, 1fr); }
+  .programmeGrid { grid-template-columns: minmax(0, 1fr); }
   .assessment { grid-template-columns: minmax(0, 1fr); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -127,10 +122,92 @@
  .credibility { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); grid-template-areas: "intro intro" "portrait metric" "bio bio"; }
  .portrait { aspect-ratio: 1; border-radius: 0; }
 }
-.subjects a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; }
-.subjects a:hover { text-decoration: underline; text-underline-offset: .22em; }
-.subjects svg { flex: none; color: var(--purple); }
 .credibility h2 { color: white; }
 
 .assessmentLabel { padding-block: 10px; border-block: 1px solid var(--line); }
 .assessmentLabel :global(.eyebrow) { margin: 0; }
+
+.training { padding-block: clamp(22px, 4vw, 58px); background: white; }
+.trainingPanel {
+  display: grid;
+  grid-template-columns: minmax(210px, .66fr) minmax(0, 1.65fr);
+  grid-template-areas: "intro subjects" "action subjects";
+  align-content: center;
+  align-items: end;
+  gap: 16px clamp(25px, 5vw, 72px);
+}
+.trainingIntro { grid-area: intro; align-self: end; }
+.trainingIntro h2 { max-width: 12ch; color: var(--purple-dark); }
+.trainingIntro p { max-width: 29ch; margin-top: 12px; }
+.trainingAction { grid-area: action; justify-self: start; align-self: start; }
+.subjects {
+  grid-area: subjects;
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(60px, auto));
+  gap: 7px;
+}
+.subjects li { min-width: 0; }
+.subjects li:first-child { grid-row: span 3; }
+.subjects h3 { height: 100%; font-size: clamp(17px, 1.6vw, 23px); line-height: 1.19; }
+.subjects a {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: 12px;
+  padding: 12px clamp(12px, 2vw, 24px);
+  border-radius: 5px;
+  color: var(--purple-dark);
+  background: var(--polish-surface);
+  box-shadow: var(--polish-elevation);
+}
+.subjects a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(125deg, transparent 27%, #ffffff32 48%, transparent 69%) 100% 0 / 245% 100%;
+  pointer-events: none;
+}
+.subjects svg { flex: none; }
+.subjects li:first-child a {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: clamp(15px, 2.1vw, 29px);
+  font-size: clamp(22px, 2.7vw, 38px);
+  line-height: 1.1;
+  color: white;
+  background: var(--polish-band);
+  box-shadow: var(--polish-dark-elevation);
+}
+.subjects li:nth-child(2) a { background: linear-gradient(155deg, var(--lilac-soft), var(--lilac)); }
+.subjects li:nth-child(3) a { box-shadow: inset 0 0 0 1px var(--line); }
+.subjects li:nth-child(4) a { background: linear-gradient(145deg, var(--paper), var(--lilac-accent)); }
+.subjects a:is(:hover, :focus-visible)::after { background-position: 0 0; }
+.subjects a:is(:hover, :focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+@media (max-width: 960px) {
+  .trainingPanel { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "subjects" "action"; }
+  .trainingIntro h2, .trainingIntro p { max-width: 100%; }
+  .trainingIntro p { margin-top: 6px; }
+}
+@media (min-width: 621px) and (max-width: 960px) {
+  .trainingIntro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: end; column-gap: 24px; }
+}
+@media (max-width: 500px) {
+  .subjects { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .subjects li:first-child { grid-row: auto; }
+  .subjects li:first-child a { flex-direction: row; align-items: center; }
+  .subjects a { min-height: 54px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .subjects a { transition: box-shadow var(--motion-fast), translate var(--motion-fast); }
+  .subjects a::after { transition: background-position var(--motion-sheen); }
+  .subjects a svg, .stripLink svg { transition: translate var(--motion-fast); }
+  .subjects a:is(:hover, :focus-visible) svg, .stripLink:is(:hover, :focus-visible) svg { translate: 2px -2px; }
+  .subjects a:hover { translate: 0 -2px; }
+}

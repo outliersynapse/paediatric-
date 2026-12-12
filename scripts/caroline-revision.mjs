@@ -63,7 +63,15 @@ try {
         ]);
         await expect(training.getByRole("link")).toHaveCount(5);
         await expect(training.getByRole("link", { name: "Complex care and clinical procedures" })).toHaveAttribute("href", "/training#complex-care");
-        await expect(training.getByRole("link", { name: "Explore All Training Courses" })).toHaveAttribute("href", "/training");
+        const trainingAction = training.getByRole("link", { name: "Explore All Training Courses" });
+        await expect(trainingAction).toHaveAttribute("href", "/training");
+        const callToAction = await trainingAction.boundingBox();
+        for (const category of await training.getByRole("heading", { level: 3 }).all()) {
+          const tile = await category.boundingBox();
+          const overlapX = Math.min(tile.x + tile.width, callToAction.x + callToAction.width) - Math.max(tile.x, callToAction.x);
+          const overlapY = Math.min(tile.y + tile.height, callToAction.y + callToAction.height) - Math.max(tile.y, callToAction.y);
+          assert.ok(overlapX <= 1 || overlapY <= 1, "Training CTA must clear every category at " + width + "px");
+        }
       } else {
         await expect(page.locator("footer").getByRole("heading", { name: "Discuss your training or consultancy needs" })).toHaveCount(1);
       }

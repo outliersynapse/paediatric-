@@ -32,9 +32,9 @@ export default function ClinicalConsultancy() {
             <p>We work with health, education and social care providers commissioning support for governance, workforce development and complex care services.</p>
             <ButtonLink href="/contact">Enquire About Consultancy</ButtonLink>
           </div>
-          <div className={`editorial-photo ${styles.photo}`}>
+          <Reveal className={`editorial-photo ${styles.photo}`} delay={0.06}>
             <Image src="/assets/original/community-consultancy.webp" alt="Care-service managers reviewing plans around a table" fill sizes="(max-width: 767px) 90vw, 45vw" />
-          </div>
+          </Reveal>
         </div>
       </section>
       <section className={`section ${styles.consultancyScope}`} aria-labelledby="consultancy-services">
@@ -47,9 +47,9 @@ export default function ClinicalConsultancy() {
       </section>
       <section className={styles.band} aria-labelledby="consultancy-leadership">
         <div className={`container ${styles.split}`}>
-          <div className={`editorial-photo ${styles.photo}`}>
+          <Reveal className={`editorial-photo ${styles.photo}`} delay={0.06}>
             <Image src="/assets/original/community-support.webp" alt="An adult and young person looking at a tablet together" fill sizes="(max-width: 767px) 90vw, 45vw" />
-          </div>
+          </Reveal>
           <div>
             <Eyebrow>Clinical leadership</Eyebrow>
             <h2 id="consultancy-leadership">Led by <em>Caroline McKnight</em></h2>

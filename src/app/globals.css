@@ -21,11 +21,14 @@
   --heading-font: var(--font-manrope), Arial, sans-serif;
   --serif: var(--heading-font);
   --section-space: clamp(42px, 4.1vw, 58px);
-  --polish-surface: linear-gradient(145deg, white 18%, var(--paper) 68%, var(--lilac-soft));
-  --polish-wash: linear-gradient(155deg, var(--paper), var(--lilac));
-  --polish-band: linear-gradient(115deg, var(--purple-dark), var(--purple) 78%);
-  --polish-elevation: 0 1px 0 #fff inset, 0 4px 14px #32134f0d;
-  --polish-lift: 0 1px 0 #fff inset, 0 9px 22px #32134f21;
+  --polish-surface: linear-gradient(149deg, white 11%, var(--paper) 62%, var(--lilac-soft));
+  --polish-wash: linear-gradient(128deg, var(--paper) 24%, var(--lilac-soft) 67%, var(--lilac));
+  --polish-band: radial-gradient(ellipse at 72% -85%, #ffffff35, transparent 70%), linear-gradient(115deg, var(--purple-dark), var(--purple) 82%);
+  --polish-elevation: inset 0 1px 0 #ffffffe0, 0 1px 2px #32134f12, 0 8px 22px #32134f0c;
+  --polish-dark-elevation: inset 0 1px 0 #ffffff35, 0 8px 22px #32134f23;
+  --motion-fast: 190ms cubic-bezier(.22, 1, .36, 1);
+  --motion-sheen: 420ms cubic-bezier(.22, 1, .36, 1);
+  --polish-lift: inset 0 1px 0 white, 0 10px 25px #32134f24;
 }
 * {
   box-sizing: border-box;
@@ -3212,4 +3215,68 @@ h1 em, h2 em, h3 em { font: inherit; color: inherit; }
   .caroline-grid { grid-template-columns: minmax(0, 1fr); }
   .portrait-wrap { width: min(78%, 340px); }
   .values-section .values-grid { gap: 10px; }
+}
+
+/* Shared surface and interaction treatments */
+.page-intro, .detail-hero {
+  background: radial-gradient(ellipse at 91% 0%, var(--lilac), transparent 58%), var(--polish-wash);
+  border-bottom: 0;
+}
+.page-intro .eyebrow, .detail-hero .eyebrow {
+  width: fit-content;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+}
+.detail-hero { padding-bottom: clamp(22px, 3vw, 42px); }
+.course-detail { background: white; }
+.course-sidebar {
+  border: 0;
+  border-top: 2px solid var(--purple);
+  border-radius: 0 0 7px 7px;
+  background: var(--polish-surface);
+  box-shadow: var(--polish-elevation);
+}
+.course-sidebar nav a:hover { color: var(--purple-dark); }
+.detail-content section { border-bottom-color: var(--line); }
+.detail-content section > h2 { color: var(--purple-dark); }
+.course-enquiry { border-radius: 6px; background: var(--polish-wash); box-shadow: var(--polish-elevation); }
+.caroline-section .portrait-wrap { border-radius: 7px; box-shadow: 9px 9px 0 var(--lilac), var(--polish-elevation); }
+.profile-credential { border-radius: 5px; background: var(--lilac-soft); }
+.values-section { background: var(--lilac-soft); }
+.values-section .values-grid article { background: white; border: 0; border-top: 2px solid var(--line); border-radius: 0 0 5px 5px; box-shadow: var(--polish-elevation); }
+.contact-section {
+  background: linear-gradient(120deg, var(--paper) 28%, var(--lilac-soft));
+}
+.contact-copy :is(h1, h2) { color: var(--purple-dark); }
+.contact-email { border-block-color: var(--line); }
+.contact-form, .form-success {
+  border: 0;
+  border-top: 2px solid var(--purple);
+  border-radius: 7px;
+  background: var(--polish-surface);
+  box-shadow: var(--polish-lift);
+}
+.form-field :is(input, textarea) { border-radius: 5px; }
+.form-field :is(input, textarea):hover { border-color: var(--purple); }
+.prototype-notice { border-radius: 4px; }
+.testimonials-section { background: linear-gradient(160deg, var(--lilac) 0%, var(--lilac-soft) 55%, var(--paper)); }
+.testimonial-heading { border-bottom-color: var(--line); }
+.testimonial-heading h2 { color: var(--purple-dark); }
+.testimonial-sequence figure { background: var(--polish-surface); border-radius: 7px; border-color: var(--line); }
+.review-summary { border-radius: 5px; }
+.button-secondary {
+  border-color: var(--purple);
+  background: linear-gradient(145deg, #ffffffd6, var(--lilac-soft));
+}
+.button-secondary:hover { background-color: var(--lilac); background-image: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .text-link svg, .course-sidebar a svg { transition: transform var(--motion-fast); }
+  .text-link:is(:hover, :focus-visible) svg, .course-sidebar a:is(:hover, :focus-visible) svg { transform: translateX(3px); }
+  .form-field :is(input, textarea), .button-secondary, .contact-email {
+    transition: border-color var(--motion-fast), box-shadow var(--motion-fast), background-color var(--motion-fast);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .button svg, .text-link svg { transition: none; }
+  .button:is(:hover, :focus-visible) svg, .text-link:is(:hover, :focus-visible) svg { transform: none; }
 }

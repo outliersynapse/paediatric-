@@ -6,12 +6,13 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "./reveal";
 import { ButtonLink, Eyebrow, TextLink } from "./ui";
 import styles from "./home-editorial.module.css";
+import masthead from "./masthead.module.css";
 
 export function Hero() {
   return (
-    <section className={styles.hero} aria-labelledby="hero-heading">
+    <section className={styles.hero + " " + masthead.surface} aria-labelledby="hero-heading">
       <div className={`container ${styles.feature}`}>
-        <div className={styles.heroIntro}>
+        <Reveal className={styles.heroIntro}>
           <Eyebrow>Specialist nurse-led expertise</Eyebrow>
           <h1 id="hero-heading">Specialist clinical training &amp; healthcare consultancy</h1>
           <p>Practical clinical education, competency assessment and consultancy for children’s and adults’ services across the UK.</p>
@@ -19,7 +20,7 @@ export function Hero() {
             <ButtonLink href="/training">Explore Training</ButtonLink>
             <ButtonLink href="/clinical-consultancy" secondary>Explore Consultancy</ButtonLink>
           </div>
-        </div>
+        </Reveal>
         <div className={styles.credibilityStrip}>
           <div className={styles.stripExperience}><strong>28+</strong> <span>years in nursing and clinical leadership</span></div>
           <Link href="/about-us#caroline" className={styles.stripLink}>Meet Caroline McKnight <ArrowUpRight size={16} aria-hidden="true" /></Link>
@@ -61,14 +62,14 @@ export function TrainingOverview() {
     <section id="training" className={`section ${styles.training}`} aria-labelledby="training-heading">
       <div className="container">
         <Reveal className={styles.trainingPanel}>
-          <div>
+          <div className={styles.trainingIntro}>
             <h2 id="training-heading">Explore Our Training</h2>
             <p>Explore nurse-led training for teams across healthcare, education and social care.</p>
           </div>
           <ul className={styles.subjects}>
             {trainingCategories.map(({ id, title }) => <li key={id}><h3><Link href={"/training#" + id}>{title}<ArrowUpRight size={18} aria-hidden="true" /></Link></h3></li>)}
           </ul>
-          <ButtonLink href="/training">Explore All Training Courses</ButtonLink>
+          <div className={styles.trainingAction}><ButtonLink href="/training">Explore All Training Courses</ButtonLink></div>
         </Reveal>
       </div>
     </section>

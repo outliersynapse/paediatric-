@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import type { CatalogueCourse } from "@/data/catalogue";
 import { ButtonLink, Eyebrow } from "./ui";
+import { Reveal } from "./reveal";
 import { CourseArt } from "./course-art";
 import styles from "./catalogue.module.css";
 
@@ -28,7 +29,7 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
                 <ButtonLink href="/contact">Enquire About Training</ButtonLink>
               </div>
             </div>
-            <div className={styles.detailArt}>
+            <Reveal className={styles.detailArt} delay={0.04}>
               <CourseArt slug={slug} />
               <dl className={styles.facts}>
                 <div>
@@ -37,7 +38,7 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
                 </div>
                 <div><dt>Competency assessment</dt><dd>{competency}</dd></div>
               </dl>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

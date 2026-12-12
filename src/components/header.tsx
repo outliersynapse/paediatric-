@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Mail, Menu, ShieldCheck, Users, X } from "lucide-react";
 import { navigation } from "@/data/content";
 import styles from "./header.module.css";
+import masthead from "./masthead.module.css";
 
 const panels = {
   "/training": [
@@ -46,7 +47,8 @@ export function Header() {
     };
   }, []);
   return (
-    <header ref={root} className={styles.header}
+    <header ref={root} className={pathname === "/" ? styles.header + " " + masthead.surface : styles.header}
+      data-home={pathname === "/"}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}
       onKeyDown={event => {
         if (event.key !== "Escape") return;
@@ -57,17 +59,19 @@ export function Header() {
       }}>
       <div className={`container ${styles.bar}`}>
         <Link className={styles.brand} href="/" aria-label="Paediatric Training Solutions — Home" onClick={close}>
-          <Image src="/assets/home-0.webp" width={1906} height={825} alt="Paediatric Training Solutions Ltd" sizes="132px" priority className={styles.logo}/>
+          <Image src="/assets/home-0.webp" width={1906} height={825} alt="Paediatric Training Solutions Ltd" sizes="144px" priority className={styles.logo}/>
         </Link>
         <nav ref={nav} id="main-nav" className={styles.nav} data-open={open} aria-label={open ? "Mobile navigation" : "Main navigation"}>
           {navigation.map(({label, href}, i) => {
             const links = panels[href as keyof typeof panels];
             const expanded = active === href;
+            const current = pathname === href;
+            const inTraining = href === "/training" && (pathname.startsWith("/training/") || pathname === "/medication-management");
             return <div className={styles.group} key={href} onBlur={event => {
               if (expanded && !event.currentTarget.contains(event.relatedTarget)) setActive("");
             }}>
-              <div className={styles.row}>
-                <Link href={href} aria-current={pathname === href ? "page" : undefined} onClick={close}>{label}</Link>
+              <div className={styles.row} data-current={current || inTraining}>
+                <Link href={href} aria-current={current ? "page" : inTraining ? "location" : undefined} onClick={close}>{label}</Link>
                 {links && <button type="button" data-disclosure aria-label={label + " options"} aria-expanded={expanded} aria-controls={`nav-panel-${i}`} onClick={() => setActive(expanded ? "" : href)}><ChevronDown size={14}/></button>}
               </div>
               {links && <div id={`nav-panel-${i}`} className={styles.panel} data-expanded={expanded} inert={!expanded}>
@@ -79,7 +83,7 @@ export function Header() {
             </div>;
           })}
         </nav>
-        <Link href="/contact" className={`polish-action ${styles.cta}`} onClick={close}>Book Training <ArrowRight size={15}/></Link>
+        <Link href="/contact" className={styles.cta} onClick={close}>Book Training <ArrowRight size={15} aria-hidden="true" /></Link>
         <button type="button" className={styles.toggle} ref={toggle} aria-controls="main-nav" aria-expanded={open} aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => {setOpen(!open); setActive("");}}>{open ? <X size={21}/> : <Menu size={21}/>}</button>
       </div>
     </header>

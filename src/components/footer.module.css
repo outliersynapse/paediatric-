@@ -1,6 +1,6 @@
 .footer {
   padding-top: clamp(18px, 3vw, 38px);
-  background: var(--polish-wash);
+  background: radial-gradient(ellipse at 90% 0%, var(--lilac), transparent 56%), var(--polish-wash);
   border-top: 1px solid var(--line);
 }
 .footer:not(:has(> .enquirySection)) { padding-top: 0; }
@@ -12,7 +12,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
   align-items: center;
-  border-radius: 13px;
+  border-radius: 7px;
   background: var(--polish-band);
   box-shadow: 0 1px 0 #ffffff35 inset, 0 8px 24px #32134f24;
   color: white;
@@ -49,7 +49,7 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, .9fr);
   align-items: start;
   gap: 15px clamp(14px, 4vw, 55px);
-  padding-block: 25px 17px;
+  padding-block: 24px 16px;
 }
 .logo { display: block; width: 150px; height: auto; }
 .main > div:first-child > a:first-child { display: inline-block; }
@@ -64,10 +64,13 @@
 .accreditation img { display: block; width: 174px; height: auto; margin-left: auto; }
 .accreditation p { margin-top: 6px; }
 .providerBadges { display: flex; gap: 9px; flex-wrap: wrap; padding-bottom: 14px; }
-.providerBadges img { width: min(108px, 21vw); height: 64px; padding: 5px; border-radius: 6px; background: white; object-fit: contain; }
+.providerBadges img { width: min(108px, 21vw); height: 64px; padding: 5px; border-radius: 6px; background: white; box-shadow: var(--polish-elevation); object-fit: contain; }
 .bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; padding-block: 13px; border-top: 1px solid var(--line); }
 .bottom p { color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
+  .main nav a, .email, .bottom a { transition: color var(--motion-fast), text-decoration-color var(--motion-fast); }
+  .enquiryLink svg { transition: translate var(--motion-fast); }
+  .enquiryLink:is(:hover, :focus-visible) svg { translate: 3px 0; }
   .art[data-visible="true"] .careIcon { animation: settle 3.8s ease infinite both; }
   .art[data-visible="true"] .trainingIcon { animation: settle 3.4s .3s ease infinite both; }
   .art[data-visible="true"] .pulse { animation: trace 2.7s .35s ease infinite alternate both; }
