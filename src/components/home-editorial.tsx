@@ -1,30 +1,30 @@
 import Image from "next/image";
 import { trainingCategories } from "@/data/training-categories";
-import { ServiceCarousel } from "./service-carousel";
+import { ServiceCarousel, type ServiceItem } from "./service-carousel";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "./reveal";
 import { ButtonLink, Eyebrow, TextLink } from "./ui";
 import styles from "./home-editorial.module.css";
 
-const responsiveImage = "(max-width: 760px) 92vw, (max-width: 1350px) 48vw, 630px";
-
 export function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-heading">
       <div className={`container ${styles.feature}`}>
-        <div className={styles.heroCopy}>
+        <div className={styles.heroIntro}>
           <Eyebrow>Specialist nurse-led expertise</Eyebrow>
-          <h1 id="hero-heading">Specialist clinical training & healthcare consultancy</h1>
+          <h1 id="hero-heading">Specialist clinical training &amp; healthcare consultancy</h1>
           <p>Practical clinical education, competency assessment and consultancy for children’s and adults’ services across the UK.</p>
           <div className={styles.actions}>
             <ButtonLink href="/training">Explore Training</ButtonLink>
             <ButtonLink href="/clinical-consultancy" secondary>Explore Consultancy</ButtonLink>
           </div>
         </div>
-        <div className={`editorial-photo ${styles.photo} ${styles.heroPhoto}`}>
-          <Image src="/assets/home-1.png" alt="A trainer demonstrates clinical skills on a paediatric mannequin with two learners" fill sizes={responsiveImage} priority />
+        <div className={styles.credibilityStrip}>
+          <div className={styles.stripExperience}><strong>28+</strong> <span>years in nursing and clinical leadership</span></div>
+          <Link href="/about-us#caroline" className={styles.stripLink}>Meet Caroline McKnight <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
+        <ServiceCarousel items={serviceItems} />
       </div>
     </section>
   );
@@ -75,14 +75,14 @@ export function TrainingOverview() {
   );
 }
 
-const serviceItems = [
+const serviceItems: ServiceItem[] = [
   {
     title: "Specialist Clinical Training",
     description: "Nurse-led programmes for teams supporting children and adults in health, education and social care.",
-    image: "/assets/home-7.jpg",
-    alt: "A group taking part in a discussion in a training room",
+    image: "/assets/home-1.png",
+    alt: "Caroline McKnight leads a clinical skills demonstration with two learners",
+    position: "38% center",
     href: "/training",
-    action: "Explore Clinical Training",
   },
   {
     title: "Clinical Consultancy",
@@ -90,15 +90,14 @@ const serviceItems = [
     image: "/assets/original/service-team.webp",
     alt: "Colleagues discussing plans around a meeting table",
     href: "/clinical-consultancy",
-    action: "Explore Clinical Consultancy",
   },
   {
     title: "Clinical Competency Assessments",
     description: "Supervised practice and task-specific, documented sign-off where commissioned and appropriate.",
     image: "/assets/original/bespoke-training.webp",
-    alt: "Caroline McKnight in a clinical skills training room",
+    alt: "Caroline McKnight in a clinical skills training room with a mannequin",
+    position: "center 23%",
     href: "#competency-assessments",
-    action: "Explore Competency Assessments",
   },
   {
     title: "Train-the-Trainer",
@@ -106,7 +105,6 @@ const serviceItems = [
     image: "/assets/original/education-training.webp",
     alt: "A facilitator speaking to participants in a group session",
     href: "#train-the-trainer",
-    action: "Explore Train-the-Trainer",
   },
   {
     title: "Bespoke Training",
@@ -114,32 +112,8 @@ const serviceItems = [
     image: "/assets/original/family-support.webp",
     alt: "A family and another adult talking together",
     href: "/training#bespoke-training",
-    action: "Explore Bespoke Training",
   },
 ];
-
-export function ServiceOverview() {
-  return (
-    <section className={styles.services} id="consultancy" aria-labelledby="services-heading">
-      <Reveal className="container">
-        <ServiceCarousel>
-          {serviceItems.map(({ title, description, image, alt, href, action }) => (
-            <li key={title} className={styles.serviceItem}>
-              <div className={`editorial-photo ${styles.serviceImage}`}>
-                <Image src={image} alt={alt} fill sizes="(max-width: 620px) 92vw, (max-width: 1000px) 45vw, 400px" />
-              </div>
-              <div className={styles.serviceCopy}>
-                <h3>{title}</h3>
-                <p>{description}</p>
-                <TextLink href={href}>{action}</TextLink>
-              </div>
-            </li>
-          ))}
-        </ServiceCarousel>
-      </Reveal>
-    </section>
-  );
-}
 
 export function CompetencyAssessment() {
   return (

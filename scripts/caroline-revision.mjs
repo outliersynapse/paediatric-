@@ -69,13 +69,13 @@ try {
       }
       if (pages.includes(route) || width === 390 || width === 1440) {
         for (const image of await page.locator("main img, footer img").all()) {
-          await image.scrollIntoViewIfNeeded();
+          if (await image.evaluate(element => element.closest("#service-track [data-copy]"))) continue;
+          if (!await image.evaluate(element => element.closest("#service-track"))) await image.scrollIntoViewIfNeeded();
           await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
         }
       }
       if ([390, 820, 1440].includes(width)) {
         await page.evaluate(() => {
-          document.getElementById("service-track")?.scrollTo({ left: 0, behavior: "instant" });
           window.scrollTo(0, 0);
         });
         await page.screenshot({ path: "qa/screenshots/revision-" + (route.slice(1).replaceAll("/", "-") || "home") + "-" + width + ".png", fullPage: true });
@@ -111,16 +111,24 @@ try {
     await page.goto(base);
     const track = page.locator("#service-track");
     await expect(track.getByRole("listitem")).toHaveCount(5);
-    const visibleCards = await track.evaluate(element => Math.round((element.clientWidth + 14) / (element.firstElementChild.clientWidth + 16)));
-    assert.equal(visibleCards, width <= 620 ? 1 : width <= 1000 ? 2 : 3);
-    await expect(track).toHaveCSS("scroll-behavior", "auto");
+    const visibleCards = await track.evaluate(element => {
+      const tile = element.querySelector("ul:not([data-copy]) li");
+      return Math.floor(element.clientWidth / tile.getBoundingClientRect().width);
+    });
+    assert.equal(visibleCards, width <= 620 ? 1 : width <= 1020 ? 2 : 3);
+    await expect(page.getByRole("button", { name: "Pause carousel" })).toHaveCount(0);
+    const translation = () => track.evaluate(element => {
+      const transform = getComputedStyle(element.firstElementChild).transform;
+      return new DOMMatrix(transform).m41;
+    });
+    const initial = await translation();
     const next = page.getByRole("button", { name: "Next service" });
-    const previous = page.getByRole("button", { name: "Previous service" });
-    await expect(previous).toHaveAttribute("aria-disabled", "true");
+    for (let index = 0; index < 5; index++) await next.click();
+    assert.ok(Math.abs(await translation() - initial) < 1, "Loop returns to the same position");
     await next.click();
-    await expect.poll(() => track.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+    assert.ok(await translation() < initial - 100, "Next moves the carousel");
     await track.press("ArrowLeft");
-    await expect(previous).toHaveAttribute("aria-disabled", "true");
+    assert.ok(Math.abs(await translation() - initial) < 1, "Keyboard returns to the start");
     if (width <= 1180) {
       await track.scrollIntoViewIfNeeded();
       const session = await context.newCDPSession(page);
@@ -132,7 +140,7 @@ try {
         await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{x: startX - i * 24, y}] });
       }
       await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-      await expect.poll(() => track.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+      await expect.poll(translation).toBeLessThan(initial - 65);
       await session.detach();
     }
     await page.locator("#training").getByRole("link", { name: "Complex care and clinical procedures" }).click();

@@ -1,5 +1,5 @@
 import { PortfolioPreview } from "@/components/portfolio-preview";
-import { ClinicalCredibility, CompetencyAssessment, Hero, ServiceOverview, TrainingOverview, TrainingProgrammes } from "@/components/home-editorial";
+import { ClinicalCredibility, CompetencyAssessment, Hero, TrainingOverview, TrainingProgrammes } from "@/components/home-editorial";
 import { Testimonials, ContactSection } from "@/components/home-sections";
 import { EnquiryBanner } from "@/components/footer";
 export const metadata = {
@@ -10,7 +10,6 @@ export default function Home() {
   return (
     <main id="main-content">
       <Hero />
-      <ServiceOverview />
       <TrainingOverview />
       <ClinicalCredibility />
       <CompetencyAssessment />
