@@ -18,7 +18,6 @@ const originalArt: Record<string, string> = {
   "tracheostomy-care-training": "Illustration of tracheostomy and breathing equipment",
   "oxygen-safety-training": "Illustration of an oxygen cylinder",
   "suction-training": "Illustration of a portable suction unit with tubing",
-  "paediatric-basic-life-support": "Illustration of responders practising paediatric first aid",
   "communication-training": "Illustration of two people talking face to face",
   "duty-of-candour-training": "Illustration of a handshake",
   "mental-capacity-training": "Illustration of a head in profile with abstract shapes",
@@ -46,6 +45,14 @@ const icons = {
 };
 
 export function CourseArt({ slug, decorative = false }: { slug: string; decorative?: boolean }) {
+  if (slug === "paediatric-basic-life-support") {
+    return (
+      <div className={styles.art}>
+        <Image src="/assets/original/bespoke-training.webp" alt={decorative ? "" : "Caroline McKnight with a paediatric resuscitation training mannequin"} fill sizes="(max-width: 767px) 90vw, 45vw" className={styles.coursePhoto} />
+      </div>
+    );
+  }
+
   const originalAlt = originalArt[slug];
   if (originalAlt) {
     return (

@@ -1,5 +1,8 @@
 import Image from "next/image";
-import { trainingAreas } from "@/data/content";
+import { trainingCategories } from "@/data/training-categories";
+import { ServiceCarousel } from "./service-carousel";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "./reveal";
 import { ButtonLink, Eyebrow, TextLink } from "./ui";
 import styles from "./home-editorial.module.css";
@@ -33,14 +36,19 @@ export function ClinicalCredibility() {
       <div className="container">
         <Reveal className={styles.credibility}>
           <div>
-            <h2 className={styles.years} id="leadership-heading"><strong>28+</strong> <span>years in nursing and clinical leadership</span></h2>
-            <div className={styles.bio}>
-              <p><strong>Led by Caroline McKnight</strong>, Registered Nurse (Child) and Clinical Director. Caroline draws on senior NHS and independent-sector experience as a Matron and Registered Manager and is individually accredited by C-CAF as a care consultant.</p>
-              <TextLink href="/about-us#caroline">Meet Caroline</TextLink>
-            </div>
+            <Eyebrow>Meet Our Founder &amp; Clinical Director</Eyebrow>
+            <h2 id="leadership-heading">Caroline McKnight</h2>
+            <p className={styles.role}>Registered Nurse (Child) · Founder &amp; Clinical Director</p>
+          </div>
+          <div className={styles.years}>
+            <strong>28+</strong> <span>years in nursing and clinical leadership</span>
+          </div>
+          <div className={styles.bio}>
+            <p>Caroline draws on senior NHS and independent-sector experience as a Matron and Registered Manager and holds the Level 3 Award in Education and Training. A Basic Life Support Instructor, she leads clinical education, competency assessment and governance support and is individually accredited by C-CAF as a care consultant.</p>
+            <TextLink href="/about-us#caroline">Meet Caroline</TextLink>
           </div>
           <div className={`editorial-photo ${styles.photo} ${styles.portrait}`}>
-            <Image src="/assets/about-us-1.png" alt="Caroline McKnight, Founder and Clinical Director" fill sizes="(max-width: 560px) 90px, (max-width: 760px) 150px, 250px" />
+            <Image src="/assets/about-us-1.png" alt="Caroline McKnight, Founder and Clinical Director" fill sizes="(max-width: 620px) 52vw, (max-width: 1200px) 38vw, 420px" />
           </div>
         </Reveal>
       </div>
@@ -58,7 +66,7 @@ export function TrainingOverview() {
             <p>Explore nurse-led training for teams across healthcare, education and social care.</p>
           </div>
           <ul className={styles.subjects}>
-            {trainingAreas.map(title => <li key={title}><h3>{title}</h3></li>)}
+            {trainingCategories.map(({ id, title }) => <li key={id}><h3><Link href={"/training#" + id}>{title}<ArrowUpRight size={18} aria-hidden="true" /></Link></h3></li>)}
           </ul>
           <ButtonLink href="/training">Explore All Training Courses</ButtonLink>
         </Reveal>
@@ -67,25 +75,67 @@ export function TrainingOverview() {
   );
 }
 
+const serviceItems = [
+  {
+    title: "Specialist Clinical Training",
+    description: "Nurse-led programmes for teams supporting children and adults in health, education and social care.",
+    image: "/assets/home-7.jpg",
+    alt: "A group taking part in a discussion in a training room",
+    href: "/training",
+    action: "Explore Clinical Training",
+  },
+  {
+    title: "Clinical Consultancy",
+    description: "Independent support with governance, regulatory readiness, complex care and interim clinical leadership.",
+    image: "/assets/original/service-team.webp",
+    alt: "Colleagues discussing plans around a meeting table",
+    href: "/clinical-consultancy",
+    action: "Explore Clinical Consultancy",
+  },
+  {
+    title: "Clinical Competency Assessments",
+    description: "Supervised practice and task-specific, documented sign-off where commissioned and appropriate.",
+    image: "/assets/original/bespoke-training.webp",
+    alt: "Caroline McKnight in a clinical skills training room",
+    href: "#competency-assessments",
+    action: "Explore Competency Assessments",
+  },
+  {
+    title: "Train-the-Trainer",
+    description: "Programmes for organisations developing internal trainers, with content and assessment agreed in advance.",
+    image: "/assets/original/education-training.webp",
+    alt: "A facilitator speaking to participants in a group session",
+    href: "#train-the-trainer",
+    action: "Explore Train-the-Trainer",
+  },
+  {
+    title: "Bespoke Training",
+    description: "Person-specific programmes, combined sessions and refreshers tailored to your workforce and care setting.",
+    image: "/assets/original/family-support.webp",
+    alt: "A family and another adult talking together",
+    href: "/training#bespoke-training",
+    action: "Explore Bespoke Training",
+  },
+];
+
 export function ServiceOverview() {
   return (
-    <section className={styles.services} aria-label="Clinical services">
-      <Reveal className={`container ${styles.serviceGrid}`}>
-        <article className={styles.serviceTraining}>
-          <h2>Clinical Training</h2>
-          <p>Specialist and bespoke programmes for schools, healthcare teams and social care providers supporting children and adults.</p>
-          <TextLink href="/training">View Training Courses</TextLink>
-        </article>
-        <article id="consultancy" className={styles.serviceConsultancy}>
-          <div>
-            <h2>Healthcare Consultancy</h2>
-            <p>Support with clinical governance, CQC preparation, complex care service development and interim clinical leadership.</p>
-            <TextLink href="/clinical-consultancy">Explore Clinical Consultancy</TextLink>
-          </div>
-          <div className={styles.servicePhoto}>
-            <Image src="/assets/home-7.jpg" alt="Healthcare professionals discussing their work in a meeting room" fill sizes="(max-width: 760px) 90vw, (max-width: 1050px) 45vw, 260px" />
-          </div>
-        </article>
+    <section className={styles.services} id="consultancy" aria-labelledby="services-heading">
+      <Reveal className="container">
+        <ServiceCarousel>
+          {serviceItems.map(({ title, description, image, alt, href, action }) => (
+            <li key={title} className={styles.serviceItem}>
+              <div className={`editorial-photo ${styles.serviceImage}`}>
+                <Image src={image} alt={alt} fill sizes="(max-width: 620px) 92vw, (max-width: 1000px) 45vw, 400px" />
+              </div>
+              <div className={styles.serviceCopy}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <TextLink href={href}>{action}</TextLink>
+              </div>
+            </li>
+          ))}
+        </ServiceCarousel>
       </Reveal>
     </section>
   );
@@ -93,15 +143,13 @@ export function ServiceOverview() {
 
 export function CompetencyAssessment() {
   return (
-    <section className={styles.programmes} aria-labelledby="assessment-heading">
+    <section id="competency-assessments" className={styles.programmes} aria-labelledby="assessment-heading">
       <div className="container">
         <Reveal className={styles.assessment}>
-          <div className={`editorial-photo ${styles.photo} ${styles.assessmentPhoto}`}>
-            <Image src="/assets/original/bespoke-training.webp" alt="Caroline McKnight with a resuscitation training mannequin" fill sizes="(max-width: 560px) 190px, 220px" />
-          </div>
+          <div className={styles.assessmentLabel}><Eyebrow>Practical skills and sign-off</Eyebrow></div>
           <div>
             <h2 id="assessment-heading">Clinical Competency Assessments</h2>
-            <p>Practical skills assessment and documented sign-off can be included where appropriate. Ask which options apply to your setting and your team’s responsibilities.</p>
+            <p>Demonstration, supervised practice and documented, task-specific sign-off can be commissioned where appropriate. Employers retain responsibility for authorisation, delegation and reassessment.</p>
             <TextLink href="/contact">Enquire About Assessments</TextLink>
           </div>
         </Reveal>
@@ -114,9 +162,9 @@ export function TrainingProgrammes() {
   return (
     <section className={styles.programmes} aria-label="Training programme enquiries">
       <Reveal className={`container ${styles.programmeGrid}`}>
-        <article>
-          <h2>Train-the-Trainer Enquiries</h2>
-          <p>Planning to develop trainers within your team? Tell us what you need and ask about availability.</p>
+        <article id="train-the-trainer">
+          <h2>Train-the-Trainer</h2>
+          <p>Develop your organisation’s internal training capability. Programmes can cover epilepsy and rescue medication, oxygen, suction, tracheostomy and non-invasive ventilation within the agreed clinical scope.</p>
           <TextLink href="/contact">Ask About Train-the-Trainer</TextLink>
         </article>
         <article>

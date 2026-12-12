@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { chromium, expect } from "@playwright/test";
 
 const base = process.env.QA_URL || "http://127.0.0.1:3000";
-const widths = [375, 390, 768, 820, 834, 1024, 1180, 1280, 1440];
+const widths = [375, 390, 768, 820, 834, 1024, 1101, 1180, 1201, 1280, 1440];
 const browser = await chromium.launch({
   executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe",
   headless: true,
@@ -11,10 +12,10 @@ const browser = await chromium.launch({
 await fs.mkdir("qa/screenshots", { recursive: true });
 
 try {
-  const pages = ["/", "/about-us", "/training", "/clinical-consultancy", "/contact"];
+  const pages = ["/", "/about-us", "/training", "/clinical-consultancy", "/contact", "/portfolio"];
   const catalogue = await browser.newPage();
   await catalogue.goto(base + "/training");
-  const routes = await catalogue.locator("#course-results article a").evaluateAll(links =>
+  const routes = await catalogue.locator("#course-results tbody a").evaluateAll(links =>
     links.map(link => link.getAttribute("href")));
   assert.equal(routes.length, 21);
   assert.equal(new Set(routes).size, 21);
@@ -41,13 +42,13 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, `${route} overflow`);
       if (route === "/") {
         await expect(page.locator("main h2")).toHaveText([
-          "Clinical Training",
-          "Healthcare Consultancy",
+          "How we can help",
           "Explore Our Training",
-          "28+ years in nursing and clinical leadership",
+          "Caroline McKnight",
           "Clinical Competency Assessments",
-          "Train-the-Trainer Enquiries",
+          "Train-the-Trainer",
           "Bespoke Training",
+          "Discover how we can support your organisation",
           "Client Testimonials & Google Reviews",
           "Discuss your training or consultancy needs",
           "Contact Us",
@@ -60,7 +61,8 @@ try {
           "Safeguarding and professional practice",
           "Communication, inclusion and transitions",
         ]);
-        await expect(training.getByRole("link")).toHaveCount(1);
+        await expect(training.getByRole("link")).toHaveCount(5);
+        await expect(training.getByRole("link", { name: "Complex care and clinical procedures" })).toHaveAttribute("href", "/training#complex-care");
         await expect(training.getByRole("link", { name: "Explore All Training Courses" })).toHaveAttribute("href", "/training");
       } else {
         await expect(page.locator("footer").getByRole("heading", { name: "Discuss your training or consultancy needs" })).toHaveCount(1);
@@ -71,35 +73,73 @@ try {
           await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
         }
       }
+      if ([390, 820, 1440].includes(width)) {
+        await page.evaluate(() => {
+          document.getElementById("service-track")?.scrollTo({ left: 0, behavior: "instant" });
+          window.scrollTo(0, 0);
+        });
+        await page.screenshot({ path: "qa/screenshots/revision-" + (route.slice(1).replaceAll("/", "-") || "home") + "-" + width + ".png", fullPage: true });
+      }
       if (route === "/training") {
-        const rows = await page.locator("#course-results article").evaluateAll(cards => cards.map(card => {
-          const box = card.getBoundingClientRect();
-          return { top: Math.round(box.top), bottom: Math.round(box.bottom), action: Math.round(card.querySelector("a > div:last-child > span").getBoundingClientRect().bottom) };
-        }));
-        for (const row of rows) {
-          for (const other of rows.filter(card => card.top === row.top)) {
-            assert.ok(Math.abs(other.bottom - row.bottom) <= 1, "Card bottoms align");
-            assert.ok(Math.abs(other.action - row.action) <= 1, "Card CTAs align");
-          }
-        }
-        if ([390, 820, 1440].includes(width)) {
-          await page.evaluate(() => window.scrollTo(0, 0));
-          await page.screenshot({ path: `qa/screenshots/caroline-training-${width}.png` });
-        }
+        await expect(page.getByRole("table")).toHaveCount(4);
+        const rows = page.locator("#course-results tbody tr");
+        await expect(rows).toHaveCount(21);
         const search = page.getByRole("searchbox", { name: "Search courses" });
         await search.fill("Benedict");
-        await expect(page.locator("#course-results article")).toHaveCount(1);
-        await search.clear();
-        await expect(page.locator("#course-results article")).toHaveCount(21);
+        await expect(rows).toHaveCount(1);
+        const category = page.getByRole("combobox", { name: "Filter by category" });
+        await category.selectOption("complex-care");
+        await expect(rows).toHaveCount(0);
+        await page.getByRole("button", { name: "Clear filters" }).click();
+        await expect(rows).toHaveCount(21);
+        await category.selectOption("communication");
+        await expect(rows).toHaveCount(4);
+        await page.getByRole("link", { name: "View Course: Communication", exact: true }).click();
+        await expect(page).toHaveURL(/training\/communication-training$/);
       }
-      if (route === "/" && [390, 820, 1440].includes(width)) {
-        await page.evaluate(() => window.scrollTo(0, 0));
-        await page.screenshot({ path: `qa/screenshots/caroline-home-${width}.png` });
+      if (route === "/portfolio") {
+        const open = page.getByRole("link", { name: /Open Portfolio PDF/ });
+        const pdf = await page.request.get(base + await open.getAttribute("href"));
+        assert.equal(pdf.headers()["content-type"], "application/pdf");
+        assert.equal(createHash("sha256").update(await pdf.body()).digest("hex"), "e4f313707326024ae82fca6a221a55779ddcdd3b0ea8f01f8b00b5e1d74182e8");
+        const downloadEvent = page.waitForEvent("download");
+        await page.getByRole("link", { name: "Download Training Portfolio" }).click();
+        assert.equal((await downloadEvent).suggestedFilename(), "paediatric-training-solutions-portfolio.pdf");
       }
     }
 
     await page.goto(base);
-    const tabletMenu = width <= 1100;
+    const track = page.locator("#service-track");
+    await expect(track.getByRole("listitem")).toHaveCount(5);
+    const visibleCards = await track.evaluate(element => Math.round((element.clientWidth + 14) / (element.firstElementChild.clientWidth + 16)));
+    assert.equal(visibleCards, width <= 620 ? 1 : width <= 1000 ? 2 : 3);
+    await expect(track).toHaveCSS("scroll-behavior", "auto");
+    const next = page.getByRole("button", { name: "Next service" });
+    const previous = page.getByRole("button", { name: "Previous service" });
+    await expect(previous).toHaveAttribute("aria-disabled", "true");
+    await next.click();
+    await expect.poll(() => track.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+    await track.press("ArrowLeft");
+    await expect(previous).toHaveAttribute("aria-disabled", "true");
+    if (width <= 1180) {
+      await track.scrollIntoViewIfNeeded();
+      const session = await context.newCDPSession(page);
+      const box = await track.boundingBox();
+      const y = Math.round(Math.max(80, box.y + 75));
+      const startX = Math.round(box.x + box.width * .8);
+      await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{x: startX, y}] });
+      for (let i = 1; i <= 8; i++) {
+        await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{x: startX - i * 24, y}] });
+      }
+      await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await expect.poll(() => track.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+      await session.detach();
+    }
+    await page.locator("#training").getByRole("link", { name: "Complex care and clinical procedures" }).click();
+    await expect(page).toHaveURL(/training#complex-care$/);
+    await expect(page.locator("#complex-care-heading")).toBeInViewport();
+    await page.goto(base);
+    const tabletMenu = width <= 1200;
     if (tabletMenu) await page.getByRole("button", { name: "Open navigation" }).click();
     const disclosure = page.getByRole("button", { name: "Training Courses options" });
     await disclosure.click();
@@ -120,7 +160,7 @@ try {
     assert.ok((await target.boundingBox()).y >= Math.max(0, headerBox.y + headerBox.height) - 1);
     assert.deepEqual(errors, []);
     await context.close();
-    console.log(`${width}px: all 26 routes, navigation, search, card alignment and responsive layout passed`);
+    console.log(`${width}px: all 27 routes, navigation, carousel, tables and PDF passed`);
   }
 
   for (let index = 0; index < widths.length; index += 3) {

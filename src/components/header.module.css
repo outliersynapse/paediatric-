@@ -65,7 +65,7 @@
 .links strong, .links small { display: block; line-height: 1.45; }
 .links strong { font-size: 15px; }
 .links small { color: var(--muted); font-size: 14px; margin-top: 4px; }
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .header { position: relative; }
   .bar { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 0 9px; padding-block: 9px; min-height: 66px; }
   .logo { width: clamp(104px, 21vw, 126px); }

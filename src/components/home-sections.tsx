@@ -70,6 +70,7 @@ export function CarolineProfile() {
           </p>
           <div className="founder-biography">
             {biography.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <p>Caroline holds the Level 3 Award in Education and Training and is a Basic Life Support Instructor. Her experience spans acute paediatrics, community nursing, specialist schools and complex care.</p>
           </div>
           <div className="profile-credential">
             <BadgeCheck size={23} strokeWidth={1.5} aria-hidden="true" />

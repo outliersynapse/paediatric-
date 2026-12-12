@@ -16,21 +16,16 @@
 .heroPhoto img { object-position: center 45%; }
 .services, .training, .leadership, .programmes { padding-block: clamp(12px, 1.8vw, 25px); }
 .services { padding-top: clamp(20px, 3vw, 42px); }
-.serviceGrid, .programmeGrid { display: grid; gap: clamp(10px, 1.4vw, 20px); }
-.serviceGrid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
-.serviceGrid article, .trainingPanel, .assessment, .programmeGrid article {
+.programmeGrid { display: grid; gap: clamp(10px, 1.4vw, 20px); }
+.trainingPanel, .assessment, .programmeGrid article {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--polish-surface);
   box-shadow: var(--polish-elevation);
 }
-.serviceGrid article, .programmeGrid article { padding: clamp(18px, 2.6vw, 34px); }
-.serviceGrid h2, .programmeGrid h2 { font-size: clamp(25px, 2.7vw, 36px); }
-.serviceGrid p, .programmeGrid p, .assessment p, .trainingPanel p { max-width: 55ch; margin-block: 8px 12px; }
-.serviceGrid .serviceTraining { background: var(--polish-wash); }
-.serviceGrid .serviceConsultancy { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; padding-right: 12px; }
-.servicePhoto { position: relative; overflow: hidden; border-radius: 10px; }
-.servicePhoto img { object-fit: cover; }
+.programmeGrid article { padding: clamp(18px, 2.6vw, 34px); }
+.programmeGrid h2 { font-size: clamp(25px, 2.7vw, 36px); }
+.programmeGrid p, .assessment p, .trainingPanel p { max-width: 55ch; margin-block: 8px 12px; }
 .trainingPanel { display: grid; gap: clamp(12px, 1.5vw, 22px); padding: clamp(16px, 2.4vw, 30px); }
 .trainingPanel p { margin-bottom: 0; }
 .trainingPanel > a { justify-self: start; }
@@ -39,23 +34,28 @@
 .subjects h3 { font-size: clamp(17px, 1.55vw, 22px); color: var(--purple-dark); }
 .credibility {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 250px);
-  align-items: center;
-  gap: clamp(12px, 3.8vw, 48px);
-  padding: clamp(16px, 3.1vw, 42px);
-  border-radius: 16px;
-  background: var(--polish-band);
-  box-shadow: var(--polish-elevation);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr) minmax(0, .62fr);
+  grid-template-areas: "portrait intro intro" "portrait bio metric";
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--purple-dark);
+  overflow: hidden;
+}
+.credibility > div:first-child { grid-area: intro; background: var(--polish-band); padding: clamp(14px, 2.4vw, 34px); }
+.credibility > div:first-child,
+.years {
   color: white;
 }
-.credibility :is(p, a) { color: white; }
+.credibility :global(.eyebrow), .role { color: var(--lilac-accent); }
+.role { margin-top: 8px; }
+.bio { grid-area: bio; padding: clamp(14px, 2.4vw, 32px); background: var(--paper); }
 .bio p { max-width: 66ch; }
 .credibility a { margin-top: 7px; }
-.credibility a:focus-visible { outline-color: white; }
-.years { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 12px; }
+.years { grid-area: metric; display: grid; align-content: center; gap: 5px; padding: clamp(12px, 2vw, 26px); background: var(--purple); }
 .years strong { color: var(--lilac-accent); font: 800 clamp(49px, 7vw, 88px)/1 var(--heading-font); letter-spacing: -.075em; }
-.years span { max-width: 18ch; font-size: clamp(22px, 3vw, 40px); }
-.portrait { aspect-ratio: 1.08; }
+.years span { max-width: 18ch; font-size: clamp(15px, 1.5vw, 20px); line-height: 1.35; font-weight: 650; }
+.portrait { grid-area: portrait; aspect-ratio: auto; min-height: 265px; border-radius: 4px 0 0 4px; box-shadow: none; }
 .portrait img { object-position: center 26%; }
 .assessment {
   display: grid;
@@ -64,32 +64,19 @@
   gap: clamp(12px, 3vw, 42px);
   padding: clamp(14px, 2.4vw, 30px);
 }
-.assessmentPhoto { aspect-ratio: 19 / 20; }
-.assessmentPhoto img { object-position: center 36%; }
 .programmeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .programmeGrid article:last-child { background: var(--polish-wash); }
-@media (max-width: 1050px) {
-  .serviceGrid .serviceConsultancy { grid-template-columns: minmax(0, 1fr); padding-right: clamp(18px, 2.6vw, 34px); }
-  .servicePhoto { aspect-ratio: 2.6; }
-}
 @media (max-width: 760px) {
-  .feature, .serviceGrid { grid-template-columns: minmax(0, 1fr); }
+  .feature { grid-template-columns: minmax(0, 1fr); }
   .heroPhoto { aspect-ratio: 1.6; }
-  .credibility { grid-template-columns: minmax(0, 1fr) 150px; }
 }
 @media (max-width: 560px) {
   .subjects, .programmeGrid { grid-template-columns: minmax(0, 1fr); }
-  .credibility { grid-template-columns: minmax(0, 1fr) 90px; }
-  .credibility > div:first-child { display: contents; }
-  .years { grid-area: 1 / 1; margin: 0; }
-  .portrait { grid-area: 1 / 2; aspect-ratio: 4 / 5; }
-  .bio { grid-area: 2 / 1 / auto / -1; }
   .assessment { grid-template-columns: minmax(0, 1fr); }
-  .assessmentPhoto { grid-row: 2; width: min(100%, 190px); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .serviceGrid article, .programmeGrid article { transition: box-shadow .24s ease, transform .24s ease; }
-  .serviceGrid article:hover, .programmeGrid article:hover { transform: translateY(-2px); box-shadow: var(--polish-lift); }
+  .programmeGrid article { transition: box-shadow .24s ease, transform .24s ease; }
+  .programmeGrid article:hover { transform: translateY(-2px); box-shadow: var(--polish-lift); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .heroCopy { animation: hero-arrive .45s ease-out both; }
@@ -98,3 +85,53 @@
     to { opacity: 1; transform: none; }
   }
 }
+
+@media (max-width: 940px) {
+ .credibility { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); grid-template-areas: "portrait intro" "portrait metric" "bio bio"; }
+ .portrait { min-height: 0; }
+}
+@media (max-width: 620px) {
+ .credibility { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); grid-template-areas: "intro intro" "portrait metric" "bio bio"; }
+ .portrait { aspect-ratio: 1; border-radius: 0; }
+}
+.serviceHeading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.carouselControls { display: flex; gap: 6px; }
+.carouselControls button {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--purple-dark);
+}
+.carouselControls button[aria-disabled="true"] { opacity: .5; }
+.carouselControls button:not([aria-disabled="true"]):hover { border-color: var(--purple); background: var(--lilac); }
+.serviceTrack {
+  --service-gap: 14px;
+  display: grid; grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * var(--service-gap)) / 3);
+  gap: var(--service-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--purple) var(--lilac);
+  scrollbar-width: thin;
+  scroll-behavior: smooth;
+  padding-block: 3px 12px;
+}
+.serviceItem {
+  display: flex; flex-direction: column; min-width: 0; scroll-snap-align: start;
+  border: 1px solid var(--line); border-radius: 13px; background: var(--polish-surface);
+  transition: border-color .2s ease;
+}
+.serviceItem:is(:hover, :focus-within) { border-color: var(--purple); }
+.serviceImage { position: relative; aspect-ratio: 2.05; overflow: hidden; border-radius: 12px 12px 0 0; }
+.serviceItem:nth-child(3) img { object-position: center 21%; }
+.serviceCopy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 8px; padding: clamp(14px, 2vw, 22px); }
+.serviceCopy h3 { font-size: clamp(19px, 2vw, 24px); }
+.serviceCopy a { margin-top: auto; padding-block: 5px; }
+.subjects a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; }
+.subjects a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.subjects svg { flex: none; color: var(--purple); }
+@media (max-width: 1000px) { .serviceTrack { grid-auto-columns: calc((100% - var(--service-gap)) / 2); } }
+@media (max-width: 620px) { .serviceTrack { grid-auto-columns: 100%; } }
+@media (prefers-reduced-motion: reduce) { .serviceTrack { scroll-behavior: auto; } .serviceItem { transition: none; } }
+.credibility h2 { color: white; }
+
+.assessmentLabel { padding-block: 10px; border-block: 1px solid var(--line); }
+.assessmentLabel :global(.eyebrow) { margin: 0; }

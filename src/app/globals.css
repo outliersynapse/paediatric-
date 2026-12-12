@@ -3199,7 +3199,7 @@ h1 em, h2 em, h3 em { font: inherit; color: inherit; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .editorial-photo:hover img { scale: 1.025; }
 }
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   html { scroll-padding-top: 12px; }
   .course-sidebar { position: static; }
 }

@@ -1,3 +1,4 @@
+import { PortfolioPreview } from "@/components/portfolio-preview";
 import { ClinicalCredibility, CompetencyAssessment, Hero, ServiceOverview, TrainingOverview, TrainingProgrammes } from "@/components/home-editorial";
 import { Testimonials, ContactSection } from "@/components/home-sections";
 import { EnquiryBanner } from "@/components/footer";
@@ -14,6 +15,7 @@ export default function Home() {
       <ClinicalCredibility />
       <CompetencyAssessment />
       <TrainingProgrammes />
+      <PortfolioPreview />
       <Testimonials />
       <EnquiryBanner homepage />
       <ContactSection />

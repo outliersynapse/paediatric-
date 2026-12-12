@@ -35,7 +35,7 @@ export function Header() {
     const outside = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) close();
     };
-    const media = window.matchMedia("(min-width: 1101px)");
+    const media = window.matchMedia("(min-width: 1201px)");
     document.addEventListener("pointerdown", outside);
     media.addEventListener("change", close);
     window.addEventListener("popstate", close);

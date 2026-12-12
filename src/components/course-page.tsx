@@ -14,12 +14,12 @@ const contents = [
 ] as const;
 
 export function CoursePage({ course }: { course: CatalogueCourse }) {
-  const { title, slug, details } = course;
+  const { title, slug, details, categoryId, competency } = course;
   return (
     <main id="main-content">
       <section className="detail-hero">
         <div className="container">
-          <Link className="breadcrumb" href="/training">← All Training Courses</Link>
+          <Link className="breadcrumb" href={"/training#" + categoryId}>← All Training Courses</Link>
           <div className="detail-hero-grid">
             <div>
               <Eyebrow>Specialist nurse-led clinical training</Eyebrow>
@@ -33,8 +33,9 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
               <dl className={styles.facts}>
                 <div>
                   <dt>Duration and delivery options</dt>
-                  <dd>Contact us to discuss timing and delivery for your organisation.</dd>
+                  <dd>Timing and format are agreed around your learners, setting and clinical needs.</dd>
                 </div>
+                <div><dt>Competency assessment</dt><dd>{competency}</dd></div>
               </dl>
             </div>
           </div>
