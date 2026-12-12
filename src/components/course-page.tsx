@@ -1,9 +1,10 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import type { CatalogueCourse } from "@/data/catalogue";
 import { ButtonLink, Eyebrow } from "./ui";
 import { Reveal } from "./reveal";
-import { CourseArt } from "./course-art";
+import { courseIllustrations } from "@/data/illustrations";
 import styles from "./catalogue.module.css";
 
 const contents = [
@@ -16,6 +17,7 @@ const contents = [
 
 export function CoursePage({ course }: { course: CatalogueCourse }) {
   const { title, slug, details, categoryId, competency } = course;
+  const illustration = courseIllustrations[slug];
   return (
     <main id="main-content">
       <section className="detail-hero">
@@ -30,7 +32,13 @@ export function CoursePage({ course }: { course: CatalogueCourse }) {
               </div>
             </div>
             <Reveal className={styles.detailArt} delay={0.04}>
-              <CourseArt slug={slug} />
+              {illustration && (
+                <figure className={styles.courseIllustration}>
+                  <Image src={illustration.src} alt={illustration.alt} width={illustration.width} height={illustration.height}
+                    sizes="(max-width: 767px) 90vw, 45vw" />
+                  <figcaption>AI-generated illustration for context only. Equipment and techniques may be inaccurate.</figcaption>
+                </figure>
+              )}
               <dl className={styles.facts}>
                 <div>
                   <dt>Duration and delivery options</dt>

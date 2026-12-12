@@ -4,13 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
+import { illustrationDisclosure, type Illustration } from "@/data/illustrations";
 import styles from "./service-carousel.module.css";
 
 export type ServiceItem = {
   title: string;
   description: string;
-  image: string;
-  alt: string;
+  illustration?: Illustration;
   href: string;
   position?: string;
 };
@@ -132,9 +132,9 @@ export function ServiceCarousel({ items }: { items: ServiceItem[] }) {
     return (
       <ul key={copy} ref={duplicate ? undefined : original} className={styles.sequence}
         aria-hidden={duplicate || undefined} data-copy={duplicate || undefined} role="list">
-        {items.map(({ title, description, image, alt, href, position }, index) => (
+        {items.map(({ title, description, illustration, href, position }, index) => (
           <li key={title} className={styles.tile}>
-            <Link href={href} className={styles.tileLink} tabIndex={duplicate ? -1 : undefined}
+            <Link href={href} className={styles.tileLink} data-text-only={!illustration || undefined} tabIndex={duplicate ? -1 : undefined}
               aria-labelledby={`service-${copy}-${index}`}
               aria-describedby={`service-description-${copy}-${index}`}
               onMouseDown={duplicate ? event => event.preventDefault() : undefined}
@@ -149,15 +149,20 @@ export function ServiceCarousel({ items }: { items: ServiceItem[] }) {
                   paint(index * state.step);
                 }
               }}>
-              <Image src={image} alt={alt} fill draggable={false}
-                sizes="(max-width: 620px) 83vw, (max-width: 1020px) 45vw, 390px"
-                loading="eager"
-                style={{ objectPosition: position }} />
+              {illustration && (
+                <Image src={illustration.src} alt={illustration.alt} fill draggable={false}
+                  sizes="(max-width: 620px) 83vw, (max-width: 1020px) 45vw, 390px"
+                  loading="eager"
+                  style={{ objectPosition: position }} />
+              )}
               <div className={styles.tileContent}>
-                <h3 id={`service-${copy}-${index}`}>{title}</h3>
+                <div>
+                  <h3 id={`service-${copy}-${index}`}>{title}</h3>
+                  <p className={illustration ? "sr-only" : styles.tileDescription}
+                    id={`service-description-${copy}-${index}`}>{description}</p>
+                </div>
                 <ArrowRight size={20} aria-hidden="true" className={styles.tileArrow} />
               </div>
-              <span className="sr-only" id={`service-description-${copy}-${index}`}>{description}</span>
             </Link>
           </li>
         ))}
@@ -211,7 +216,7 @@ export function ServiceCarousel({ items }: { items: ServiceItem[] }) {
         <div ref={track} className={styles.track}>{[-1, 0, 1].map(renderTiles)}</div>
       </div>
       <div className={styles.toolbar}>
-        <p>Selected service images are illustrative.</p>
+        <p>{illustrationDisclosure}</p>
         <div className={styles.controls} aria-label="Service carousel controls" role="group">
           <button type="button" aria-label="Previous service" aria-controls="service-track" onClick={() => step(-1)}><ChevronLeft size={19} aria-hidden="true" /></button>
           {!reduced && (

@@ -5,25 +5,6 @@
   gap: clamp(20px, 5vw, 64px);
 }
 .split p:not(:global(.eyebrow)) { max-width: 58ch; margin: 10px 0; }
-.photo {
-  position: relative;
-  aspect-ratio: 8 / 5;
-  overflow: hidden;
-  border-radius: 7px;
-  background: var(--lilac);
-  box-shadow: 7px 7px 0 var(--lilac-accent), var(--polish-elevation);
-}
-.photoCredit {
-  position: absolute;
-  inset: auto 8px 8px auto;
-  padding: 3px 9px;
-  border-radius: 99px;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 11px;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
 .band {
   padding-block: var(--section-space);
   background: var(--polish-wash);
@@ -57,7 +38,6 @@
 .editorialList h3 { color: var(--purple); font-size: clamp(17px, 2vw, 21px); }
 @media (max-width: 767px) {
   .split { grid-template-columns: minmax(0, 1fr); }
-  .photo { border-radius: 7px; box-shadow: 4px 4px 0 var(--lilac-accent), var(--polish-elevation); }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .cards article:first-child { grid-row: auto; }
   .editorialList article { grid-template-columns: minmax(0, 1fr); }
@@ -71,4 +51,23 @@
 .serviceList .editorialList a { justify-self: start; }
 @media (max-width: 767px) {
   .serviceList .editorialList article { grid-template-columns: minmax(0, 1fr); }
+}
+
+.consultancyIntro, .consultancyLeadership {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(15px, 4vw, 54px);
+}
+.consultancyLead {
+  padding: clamp(17px, 3vw, 36px);
+  border-radius: 7px;
+  background: var(--polish-band);
+  box-shadow: var(--polish-dark-elevation);
+}
+.consultancyLead p:not(:global(.eyebrow)) { color: var(--lilac-soft); margin-top: 0; }
+.consultancyLead p + p:not(:global(.eyebrow)), .consultancyLeadership p + p { margin-top: 10px; }
+.consultancyLead a:focus-visible { outline-color: white; }
+@media (max-width: 767px) {
+  .consultancyIntro, .consultancyLeadership { grid-template-columns: minmax(0, 1fr); }
 }

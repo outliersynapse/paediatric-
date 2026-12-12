@@ -105,3 +105,8 @@
     .tileLink:hover .tileArrow { transform: translateX(3px); }
   }
 }
+
+.tileLink[data-text-only="true"] { background: radial-gradient(ellipse at 98% 0%, #ffffff25, transparent 72%), var(--polish-band); }
+.tileLink[data-text-only="true"]::after { content: none; }
+.tileLink[data-text-only="true"] .tileContent { align-self: stretch; align-items: end; }
+.tileDescription { margin-top: 10px; color: var(--lilac-soft); font-size: clamp(.82rem, 1.06vw, 1rem); line-height: 1.5; }

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { trainingCategories } from "@/data/training-categories";
+import { serviceIllustrations } from "@/data/illustrations";
 import { ServiceCarousel, type ServiceItem } from "./service-carousel";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -80,38 +81,33 @@ const serviceItems: ServiceItem[] = [
   {
     title: "Specialist Clinical Training",
     description: "Nurse-led programmes for teams supporting children and adults in health, education and social care.",
-    image: "/assets/home-1.png",
-    alt: "Caroline McKnight leads a clinical skills demonstration with two learners",
-    position: "38% center",
+    illustration: serviceIllustrations.specialist,
+    position: "54% center",
     href: "/training",
   },
   {
     title: "Clinical Consultancy",
     description: "Independent support with governance, regulatory readiness, complex care and interim clinical leadership.",
-    image: "/assets/original/service-team.webp",
-    alt: "Colleagues discussing plans around a meeting table",
     href: "/clinical-consultancy",
   },
   {
     title: "Clinical Competency Assessments",
     description: "Supervised practice and task-specific, documented sign-off where commissioned and appropriate.",
-    image: "/assets/original/bespoke-training.webp",
-    alt: "Caroline McKnight in a clinical skills training room with a mannequin",
-    position: "center 23%",
+    illustration: serviceIllustrations.competency,
+    position: "54% center",
     href: "#competency-assessments",
   },
   {
     title: "Train-the-Trainer",
     description: "Programmes for organisations developing internal trainers, with content and assessment agreed in advance.",
-    image: "/assets/original/education-training.webp",
-    alt: "A facilitator speaking to participants in a group session",
+    illustration: serviceIllustrations.trainer,
+    position: "36% center",
     href: "#train-the-trainer",
   },
   {
     title: "Bespoke Training",
     description: "Person-specific programmes, combined sessions and refreshers tailored to your workforce and care setting.",
-    image: "/assets/original/family-support.webp",
-    alt: "A family and another adult talking together",
+    illustration: serviceIllustrations.bespoke,
     href: "/training#bespoke-training",
   },
 ];

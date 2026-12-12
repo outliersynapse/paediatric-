@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { CatalogueCourse } from "@/data/catalogue";
+import { categoryIllustrations } from "@/data/illustrations";
 import { trainingCategories } from "@/data/training-categories";
 import styles from "./catalogue.module.css";
 
@@ -43,15 +44,21 @@ export function CourseCatalogue({ courses }: { courses: CatalogueCourse[] }) {
         <p role="status">{results.length} {results.length === 1 ? "course" : "courses"}</p>
       </div>
       <div id="course-results" className={styles.directory}>
-        {trainingCategories.map(({ id, title, description, image, alt }) => {
+        {trainingCategories.map(({ id, title, description }) => {
+          const illustration = categoryIllustrations[id];
           const rows = results.filter(({ categoryId }) => categoryId === id);
           if (!rows.length) return null;
           return (
             <section id={id} className={styles.category} aria-labelledby={`${id}-heading`} key={id}>
-              <div className={styles.categoryIntro}>
-                <div className={`editorial-photo ${styles.categoryImage}`}>
-                  <Image src={image} alt={alt} fill sizes="(max-width: 620px) 90vw, 320px" />
-                </div>
+              <div className={styles.categoryIntro} data-text-only={!illustration || undefined}>
+                {illustration && (
+                  <figure className={styles.categoryFigure}>
+                    <div className={`editorial-photo ${styles.categoryImage}`}>
+                      <Image src={illustration.src} alt={illustration.alt} fill sizes="(max-width: 620px) 90vw, 400px" />
+                    </div>
+                    <figcaption>AI-generated illustration</figcaption>
+                  </figure>
+                )}
                 <div>
                   <h3 id={`${id}-heading`}>{title}</h3>
                   <p>{description}</p>

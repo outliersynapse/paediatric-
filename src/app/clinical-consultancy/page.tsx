@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ButtonLink, Eyebrow, TextLink } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { consultancyDescription } from "@/data/content";
@@ -24,16 +23,15 @@ export default function ClinicalConsultancy() {
   return (
     <main id="main-content">
       <section className="page-intro">
-        <div className={`container ${styles.split}`}>
+        <div className={`container ${styles.consultancyIntro}`}>
           <div>
             <Eyebrow>Supporting UK care services</Eyebrow>
             <h1>Clinical <em>Consultancy</em></h1>
+          </div>
+          <Reveal className={styles.consultancyLead}>
             <p>{consultancyDescription}</p>
             <p>We work with health, education and social care providers commissioning support for governance, workforce development and complex care services.</p>
-            <ButtonLink href="/contact">Enquire About Consultancy</ButtonLink>
-          </div>
-          <Reveal className={`editorial-photo ${styles.photo}`} delay={0.06}>
-            <Image src="/assets/original/community-consultancy.webp" alt="Care-service managers reviewing plans around a table" fill sizes="(max-width: 767px) 90vw, 45vw" />
+            <ButtonLink href="/contact" light>Enquire About Consultancy</ButtonLink>
           </Reveal>
         </div>
       </section>
@@ -46,20 +44,19 @@ export default function ClinicalConsultancy() {
         </div>
       </section>
       <section className={styles.band} aria-labelledby="consultancy-leadership">
-        <div className={`container ${styles.split}`}>
-          <Reveal className={`editorial-photo ${styles.photo}`} delay={0.06}>
-            <Image src="/assets/original/community-support.webp" alt="An adult and young person looking at a tablet together" fill sizes="(max-width: 767px) 90vw, 45vw" />
-          </Reveal>
+        <div className={`container ${styles.consultancyLeadership}`}>
           <div>
             <Eyebrow>Clinical leadership</Eyebrow>
             <h2 id="consultancy-leadership">Led by <em>Caroline McKnight</em></h2>
+          </div>
+          <Reveal delay={0.04}>
             <p>Caroline brings over 28 years of nursing experience and has held senior NHS and independent-sector roles as a Matron, Director of Clinical Services and Registered Manager. C-CAF accredits her personally as a care consultant.</p>
             <p>In previous senior roles, Caroline reviewed 79 complex care packages and co-developed an NHS transition service. Adult-service assignments are accepted where the scope, expertise and governance arrangements are appropriate.</p>
             <div className={styles.consultancyActions}>
               <ButtonLink href="/contact">Discuss Your Service</ButtonLink>
               <TextLink href="/portfolio">View Our Portfolio</TextLink>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </main>
